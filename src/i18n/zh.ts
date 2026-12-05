@@ -135,7 +135,20 @@ const zh: Dict = {
       { id: 'operations', label: '維運', title: '維運', scope: '上線之後，讓它一直跑下去。', points: ['15 座 Kubernetes 叢集：EKS、AKS、阿里雲與地端', '25 萬+ 註冊帳號、尖峰 3,000 人同時在線', '運算移到 AWS Spot，成本降低約 40%'], link: { text: '關於我', path: '/about/' } },
     ],
   },
-  contactPage: { title: '聯絡', intro: '想聊工作、專案或技術，都歡迎寫信給我。' },
+  contactPage: {
+    title: '聯絡',
+    intro: '想聊工作、專案或技術，都歡迎寫信給我。',
+    form: {
+      heading: '留言給我',
+      name: '名字',
+      email: 'Email（方便我回覆）',
+      message: '留言內容',
+      send: '送出',
+      sending: '傳送中…',
+      sent: '謝謝，留言已送出。',
+      failed: '送出失敗，請再試一次，或直接寄信給我。',
+    },
+  },
   hero: {
     word: 'Jimmy',
     cta: '下載履歷',

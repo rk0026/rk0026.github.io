@@ -65,7 +65,11 @@ export type Dict = {
     modulesLabel: string;
     modules: Array<{ id: string; label: string; title: string; scope: string; points: string[]; link: { text: string; path: string } }>;
   };
-  contactPage: { title: string; intro: string };
+  contactPage: {
+    title: string;
+    intro: string;
+    form: { heading: string; name: string; email: string; message: string; send: string; sending: string; sent: string; failed: string };
+  };
   hero: { word: string; cta: string; ctaHref: string };
   pipeline: {
     heading: string;

@@ -135,7 +135,20 @@ const en: Dict = {
       { id: 'operations', label: 'Operations', title: 'Operations', scope: 'Keeping it running after launch.', points: ['15 Kubernetes clusters across EKS, AKS, Alibaba Cloud and on-prem', '250,000+ registered accounts, 3,000 peak concurrent users', 'Moved compute to AWS Spot and cut its cost by about 40%'], link: { text: 'About me', path: '/about/' } },
     ],
   },
-  contactPage: { title: 'Contact', intro: 'Work, projects or just a technical question: write to me.' },
+  contactPage: {
+    title: 'Contact',
+    intro: 'Work, projects or just a technical question: write to me.',
+    form: {
+      heading: 'Leave a message',
+      name: 'Name',
+      email: 'Email (so I can reply)',
+      message: 'Message',
+      send: 'Send',
+      sending: 'Sending…',
+      sent: 'Thanks, your message is on its way.',
+      failed: 'Could not send. Please try again, or email me directly.',
+    },
+  },
   hero: {
     word: 'Jimmy',
     cta: 'Download résumé',
