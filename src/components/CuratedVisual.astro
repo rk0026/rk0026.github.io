@@ -1,0 +1,543 @@
+---
+export type VisualType = 'ring' | 'window' | 'queue' | 'cache' | 'tree' | 'pipeline';
+
+interface Props {
+  visualType: VisualType;
+  label?: string;
+}
+
+const { visualType, label } = Astro.props;
+const a11yProps = label
+  ? { role: 'img', 'aria-label': label }
+  : { 'aria-hidden': 'true' as const };
+---
+
+<div class="visual-stage" data-visual={visualType}>
+  <svg
+    class="visual-svg"
+    viewBox="0 0 360 148"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    {...a11yProps}
+  >
+    {visualType === 'ring' && (
+      <g>
+        {/* Subtle inner & main hash ring */}
+        <circle cx="180" cy="84" r="28" class="stroke-line stroke-faint" stroke-dasharray="3 4" />
+        <circle cx="180" cy="84" r="46" class="stroke-line" stroke-width="1.5" />
+
+        {/* Virtual node radial ticks around ring */}
+        <g class="stroke-muted" stroke-width="1.2" opacity="0.45">
+          <line x1="180" y1="34" x2="180" y2="41" />
+          <line x1="205" y1="41" x2="201" y2="47" />
+          <line x1="223" y1="59" x2="217" y2="63" />
+          <line x1="230" y1="84" x2="223" y2="84" />
+          <line x1="223" y1="109" x2="217" y2="105" />
+          <line x1="205" y1="127" x2="201" y2="121" />
+          <line x1="180" y1="134" x2="180" y2="127" />
+          <line x1="155" y1="127" x2="159" y2="121" />
+          <line x1="137" y1="109" x2="143" y2="105" />
+          <line x1="130" y1="84" x2="137" y2="84" />
+          <line x1="137" y1="59" x2="143" y2="63" />
+          <line x1="155" y1="41" x2="159" y2="47" />
+        </g>
+
+        {/* Active clockwise routing arc from key (204,45) -> N1 (225,94) */}
+        <path
+          d="M 204 45 A 46 46 0 0 1 225 94"
+          class="stroke-accent flow"
+          stroke-width="2.2"
+          stroke-linecap="round"
+        />
+        {/* Arrowhead into N1 */}
+        <path d="M 221 86 L 225 93 L 230 87" class="stroke-accent" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+
+        {/* Key marker on ring + callout */}
+        <circle cx="204" cy="45" r="4" class="fill-accent" />
+        <line x1="209" y1="45" x2="246" y2="54" class="stroke-accent" stroke-width="1" stroke-dasharray="2 2" opacity="0.7" />
+        <rect x="246" y="43" width="76" height="22" rx="6" class="box-soft" />
+        <text x="284" y="57" text-anchor="middle" class="txt-accent txt-mono">h(k) → N1</text>
+
+        {/* Left vnodes annotation */}
+        <line x1="106" y1="68" x2="137" y2="61" class="stroke-line" stroke-width="1" stroke-dasharray="2 2" />
+        <rect x="34" y="57" width="72" height="22" rx="6" class="box-inner" />
+        <text x="70" y="71" text-anchor="middle" class="txt-muted txt-mono">vnodes</text>
+
+        <rect x="34" y="96" width="72" height="20" rx="6" class="box-surface" />
+        <text x="70" y="109" text-anchor="middle" class="txt-muted txt-mono">~K/N move</text>
+
+        {/* Physical ring nodes */}
+        <g>
+          {/* N0 */}
+          <circle cx="156" cy="45" r="10.5" class="box-inner" />
+          <text x="156" y="48.5" text-anchor="middle" class="txt-ink txt-node">N0</text>
+
+          {/* N3 */}
+          <circle cx="136" cy="96" r="10.5" class="box-inner" />
+          <text x="136" y="99.5" text-anchor="middle" class="txt-ink txt-node">N3</text>
+
+          {/* N2 */}
+          <circle cx="180" cy="130" r="10.5" class="box-inner" />
+          <text x="180" y="133.5" text-anchor="middle" class="txt-ink txt-node">N2</text>
+
+          {/* N1 (target node, highlighted) */}
+          <circle cx="224" cy="96" r="15" class="pulse-ring" />
+          <circle cx="224" cy="96" r="11" class="fill-accent" />
+          <text x="224" y="99.5" text-anchor="middle" class="txt-accent-ink txt-node">N1</text>
+        </g>
+
+        {/* Center hash label */}
+        <text x="180" y="87" text-anchor="middle" class="txt-muted txt-mono">0..2³²</text>
+      </g>
+    )}
+
+    {visualType === 'window' && (
+      <g>
+        {/* Top window span bracket */}
+        <path d="M 118 53 L 118 47 L 242 47 L 242 53" class="stroke-accent" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+        <rect x="145" y="36" width="70" height="18" rx="9" class="box-soft" />
+        <text x="180" y="48" text-anchor="middle" class="txt-accent txt-mono">win = 3</text>
+
+        {/* Highlighted sliding window frame over cells 2..4 */}
+        <rect x="112" y="59" width="136" height="46" rx="11" class="box-soft pulse-soft" stroke-width="1.75" />
+
+        {/* 7 array cells */}
+        {[
+          { x: 29, val: '2', active: false },
+          { x: 73, val: '5', active: false },
+          { x: 117, val: '1', active: true },
+          { x: 161, val: '8', active: true },
+          { x: 205, val: '3', active: true },
+          { x: 249, val: '6', active: false },
+          { x: 293, val: '4', active: false },
+        ].map((cell) => (
+          <g>
+            <rect
+              x={cell.x}
+              y="65"
+              width="38"
+              height="34"
+              rx="7"
+              class={cell.active ? 'box-active-cell' : 'box-inner'}
+            />
+            <text
+              x={cell.x + 19}
+              y="86"
+              text-anchor="middle"
+              class={cell.active ? 'txt-ink txt-val' : 'txt-muted txt-val'}
+            >
+              {cell.val}
+            </text>
+          </g>
+        ))}
+
+        {/* L pointer marker */}
+        <g>
+          <path d="M 136 116 L 136 108" class="stroke-accent" stroke-width="1.6" stroke-linecap="round" />
+          <path d="M 132 112 L 136 107 L 140 112" class="stroke-accent" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+          <rect x="123" y="117" width="26" height="19" rx="6" class="fill-accent" />
+          <text x="136" y="130" text-anchor="middle" class="txt-accent-ink txt-node">L</text>
+        </g>
+
+        {/* R pointer marker */}
+        <g>
+          <path d="M 224 116 L 224 108" class="stroke-accent" stroke-width="1.6" stroke-linecap="round" />
+          <path d="M 220 112 L 224 107 L 228 112" class="stroke-accent" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+          <rect x="211" y="117" width="26" height="19" rx="6" class="fill-accent" />
+          <text x="224" y="130" text-anchor="middle" class="txt-accent-ink txt-node">R</text>
+        </g>
+
+        {/* Animated advance indicator between L and R */}
+        <line x1="156" y1="126.5" x2="203" y2="126.5" class="stroke-accent flow" stroke-width="1.5" stroke-linecap="round" />
+        <path d="M 199 123 L 204 126.5 L 199 130" class="stroke-accent" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+
+        {/* Subtle right slide cue */}
+        <path d="M 255 82 L 274 82" class="stroke-line" stroke-width="1.2" stroke-dasharray="2 2" opacity="0.6" />
+        <text x="312" y="129" text-anchor="middle" class="txt-muted txt-mono">O(n)</text>
+      </g>
+    )}
+
+    {visualType === 'queue' && (
+      <g>
+        {/* Inflow burst lane */}
+        <text x="64" y="58" text-anchor="middle" class="txt-muted txt-mono">burst in</text>
+        <path d="M 28 74 L 122 74 Q 146 74 152 60" class="stroke-accent flow" stroke-width="1.75" stroke-linecap="round" />
+        <path d="M 112 70 L 120 74 L 112 78" class="stroke-accent" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+
+        {/* Incoming token dots */}
+        <circle cx="42" cy="74" r="4.5" class="fill-accent" />
+        <circle cx="62" cy="74" r="4.5" class="fill-accent" opacity="0.75" />
+        <circle cx="82" cy="74" r="4.5" class="fill-accent" opacity="0.5" />
+
+        {/* Overflow drop cue */}
+        <path d="M 142 56 Q 130 40 112 42" class="stroke-line" stroke-width="1.2" stroke-dasharray="2 3" />
+        <rect x="86" y="34" width="32" height="16" rx="5" class="box-surface" />
+        <text x="102" y="45" text-anchor="middle" class="txt-muted txt-mono">429</text>
+
+        {/* Bucket capacity dashed line */}
+        <line x1="145" y1="62" x2="207" y2="62" class="stroke-line" stroke-width="1.2" stroke-dasharray="3 3" />
+
+        {/* Stacked tokens inside bucket */}
+        <rect x="148" y="103" width="56" height="12" rx="4" class="fill-accent" opacity="0.92" />
+        <rect x="148" y="88" width="56" height="12" rx="4" class="fill-accent" opacity="0.62" />
+        <rect x="148" y="73" width="56" height="12" rx="4" class="fill-accent pulse-soft" opacity="0.34" />
+
+        {/* Open-top bucket walls */}
+        <path
+          d="M 140 52 L 140 115 Q 140 122 148 122 L 204 122 Q 212 122 212 115 L 212 52"
+          class="stroke-ink"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <text x="176" y="137" text-anchor="middle" class="txt-muted txt-mono">bucket</text>
+
+        {/* Steady outflow pipe + animated drip */}
+        <line x1="212" y1="98" x2="286" y2="98" class="stroke-accent flow" stroke-width="2" stroke-linecap="round" />
+        <path d="M 279 93.5 L 287 98 L 279 102.5" class="stroke-accent" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+        <text x="248" y="86" text-anchor="middle" class="txt-accent txt-mono">steady</text>
+
+        {/* Downstream API box */}
+        <rect x="292" y="80" width="44" height="36" rx="9" class="box-inner" />
+        <text x="314" y="102" text-anchor="middle" class="txt-ink txt-node">API</text>
+      </g>
+    )}
+
+    {visualType === 'cache' && (
+      <g>
+        {/* Client -> Cache read arrow */}
+        <line x1="98" y1="80" x2="140" y2="80" class="stroke-accent flow" stroke-width="1.8" stroke-linecap="round" />
+        <path d="M 134 76 L 141 80 L 134 84" class="stroke-accent" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+
+        {/* Fast HIT return arc above */}
+        <path d="M 164 66 Q 120 38 72 66" class="stroke-accent" stroke-width="1.5" stroke-linecap="round" />
+        <path d="M 79 65 L 71 66 L 75 59" class="stroke-accent" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+        <rect x="98" y="38" width="40" height="17" rx="8.5" class="fill-accent" />
+        <text x="118" y="49.5" text-anchor="middle" class="txt-accent-ink txt-mono">HIT</text>
+
+        {/* Cache -> DB miss arrow */}
+        <line x1="220" y1="80" x2="262" y2="80" class="stroke-muted flow-slow" stroke-width="1.6" stroke-linecap="round" />
+        <path d="M 256 76 L 263 80 L 256 84" class="stroke-muted" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+        <text x="241" y="71" text-anchor="middle" class="txt-muted txt-mono">miss</text>
+
+        {/* DB -> Cache backfill return arc below */}
+        <path d="M 294 111 Q 240 135 186 111" class="stroke-accent flow" stroke-width="1.6" stroke-linecap="round" />
+        <path d="M 192 117 L 185 111 L 194 110" class="stroke-accent" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+        <rect x="215" y="117" width="52" height="17" rx="8.5" class="box-soft" />
+        <text x="241" y="128.5" text-anchor="middle" class="txt-accent txt-mono">set TTL</text>
+
+        {/* Client node */}
+        <rect x="26" y="66" width="70" height="38" rx="10" class="box-inner" />
+        <text x="61" y="89" text-anchor="middle" class="txt-ink txt-node">Client</text>
+
+        {/* Cache node (highlighted) */}
+        <rect x="142" y="64" width="78" height="42" rx="10" class="box-soft" stroke-width="1.75" />
+        <circle cx="155" cy="77" r="3" class="fill-accent pulse-soft" />
+        <text x="184" y="89" text-anchor="middle" class="txt-ink txt-node">Cache</text>
+
+        {/* DB cylinder node */}
+        <g>
+          <path
+            d="M 266 72 L 266 101 C 266 106 280 109 298 109 C 316 109 330 106 330 101 L 330 72"
+            class="box-inner"
+          />
+          <ellipse cx="298" cy="72" rx="32" ry="7.5" class="box-surface-stroke" />
+          <path d="M 266 86 C 266 90.5 280 93.5 298 93.5 C 316 93.5 330 90.5 330 86" class="stroke-line" stroke-width="1.1" />
+          <text x="298" y="102" text-anchor="middle" class="txt-ink txt-node">DB</text>
+        </g>
+      </g>
+    )}
+
+    {visualType === 'tree' && (
+      <g>
+        {/* Non-optimal graph edges */}
+        <g class="stroke-line" stroke-width="1.5">
+          <line x1="60" y1="86" x2="142" y2="118" />
+          <line x1="138" y1="54" x2="142" y2="118" />
+          <line x1="142" y1="118" x2="224" y2="116" />
+          <line x1="138" y1="54" x2="224" y2="116" />
+          <line x1="224" y1="116" x2="300" y2="86" />
+        </g>
+
+        {/* Shortest path edges: S -> A -> C -> T */}
+        <path
+          d="M 60 86 L 138 54 L 226 60 L 300 86"
+          class="stroke-accent"
+          stroke-width="2.2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          opacity="0.3"
+        />
+        <path
+          d="M 60 86 L 138 54 L 226 60 L 300 86"
+          class="stroke-accent flow"
+          stroke-width="2.2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+
+        {/* Edge weight badges */}
+        <g>
+          {/* S-A = 1 */}
+          <rect x="89" y="59" width="18" height="16" rx="5" class="box-soft" />
+          <text x="98" y="70.5" text-anchor="middle" class="txt-accent txt-mono">1</text>
+
+          {/* A-C = 2 */}
+          <rect x="173" y="47" width="18" height="16" rx="5" class="box-soft" />
+          <text x="182" y="58.5" text-anchor="middle" class="txt-accent txt-mono">2</text>
+
+          {/* C-T = 1 */}
+          <rect x="255" y="63" width="18" height="16" rx="5" class="box-soft" />
+          <text x="264" y="74.5" text-anchor="middle" class="txt-accent txt-mono">1</text>
+
+          {/* Secondary weights */}
+          <rect x="92" y="96" width="18" height="15" rx="4" class="box-inner" />
+          <text x="101" y="107" text-anchor="middle" class="txt-muted txt-mono">4</text>
+
+          <rect x="174" y="109" width="18" height="15" rx="4" class="box-inner" />
+          <text x="183" y="120" text-anchor="middle" class="txt-muted txt-mono">5</text>
+
+          <rect x="255" y="94" width="18" height="15" rx="4" class="box-inner" />
+          <text x="264" y="105" text-anchor="middle" class="txt-muted txt-mono">3</text>
+        </g>
+
+        {/* Secondary nodes */}
+        <circle cx="142" cy="118" r="11" class="box-inner" />
+        <text x="142" y="122" text-anchor="middle" class="txt-muted txt-node">B</text>
+
+        <circle cx="224" cy="116" r="11" class="box-inner" />
+        <text x="224" y="120" text-anchor="middle" class="txt-muted txt-node">D</text>
+
+        {/* Shortest path nodes */}
+        <circle cx="60" cy="86" r="16" class="pulse-ring" />
+        <circle cx="60" cy="86" r="12" class="fill-accent" />
+        <text x="60" y="90" text-anchor="middle" class="txt-accent-ink txt-node">S</text>
+
+        <circle cx="138" cy="54" r="11.5" class="box-active-cell" />
+        <text x="138" y="58" text-anchor="middle" class="txt-ink txt-node">A</text>
+
+        <circle cx="226" cy="60" r="11.5" class="box-active-cell" />
+        <text x="226" y="64" text-anchor="middle" class="txt-ink txt-node">C</text>
+
+        <circle cx="300" cy="86" r="12" class="fill-accent" />
+        <text x="300" y="90" text-anchor="middle" class="txt-accent-ink txt-node">T</text>
+
+        {/* Distance pill */}
+        <rect x="28" y="120" width="74" height="18" rx="6" class="box-surface" />
+        <text x="65" y="132" text-anchor="middle" class="txt-muted txt-mono">cost = 4</text>
+      </g>
+    )}
+
+    {visualType === 'pipeline' && (
+      <g>
+        {/* Top guardrail / trace feedback arc */}
+        <path d="M 314 66 Q 226 36 138 66" class="stroke-line" stroke-width="1.3" stroke-dasharray="3 3" />
+        <path d="M 145 66 L 137 66 L 141 60" class="stroke-muted" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.7" />
+        <rect x="190" y="39" width="72" height="16" rx="8" class="box-surface" />
+        <text x="226" y="50" text-anchor="middle" class="txt-muted txt-mono">guardrails</text>
+
+        {/* Main forward flow connectors */}
+        <g class="stroke-accent flow" stroke-width="1.8" stroke-linecap="round">
+          <line x1="82" y1="86" x2="104" y2="86" />
+          <line x1="168" y1="86" x2="190" y2="86" />
+          <line x1="270" y1="86" x2="292" y2="86" />
+        </g>
+        <g class="stroke-accent" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M 99 82.5 L 105 86 L 99 89.5" />
+          <path d="M 185 82.5 L 191 86 L 185 89.5" />
+          <path d="M 287 82.5 L 293 86 L 287 89.5" />
+        </g>
+
+        {/* Tool-call loop under Model/Tools */}
+        <path d="M 248 108 C 248 126 212 126 212 108" class="stroke-accent flow" stroke-width="1.5" stroke-linecap="round" />
+        <path d="M 209 113 L 212 107 L 216 112" class="stroke-accent" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+        <text x="230" y="135" text-anchor="middle" class="txt-accent txt-mono">tool loop</text>
+
+        {/* Stage 1: Query */}
+        <rect x="22" y="68" width="60" height="36" rx="9" class="box-inner" />
+        <text x="52" y="90" text-anchor="middle" class="txt-ink txt-node">Query</text>
+
+        {/* Stage 2: Router */}
+        <rect x="106" y="68" width="62" height="36" rx="9" class="box-inner" />
+        <text x="137" y="90" text-anchor="middle" class="txt-ink txt-node">Router</text>
+
+        {/* Stage 3: Model / Tools (primary focal stage) */}
+        <rect x="192" y="64" width="78" height="44" rx="10" class="box-soft" stroke-width="1.75" />
+        <text x="231" y="83" text-anchor="middle" class="txt-ink txt-node">Model</text>
+        <text x="231" y="97" text-anchor="middle" class="txt-accent txt-mono">/ Tools</text>
+
+        {/* Stage 4: Eval */}
+        <rect x="294" y="68" width="46" height="36" rx="9" class="box-inner" />
+        <circle cx="317" cy="78" r="2.5" class="fill-accent pulse-soft" />
+        <text x="317" y="95" text-anchor="middle" class="txt-ink txt-node">Eval</text>
+      </g>
+    )}
+  </svg>
+</div>
+
+<style>
+  .visual-stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 360 / 148;
+    border-radius: 12px;
+    background-color: var(--bg);
+    background-image: radial-gradient(color-mix(in srgb, var(--line) 85%, var(--muted) 15%) 1px, transparent 1px);
+    background-size: 16px 16px;
+    border: 1px solid var(--line);
+    overflow: hidden;
+  }
+
+  .visual-svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .stroke-line {
+    stroke: var(--line);
+  }
+
+  .stroke-faint {
+    opacity: 0.65;
+  }
+
+  .stroke-muted {
+    stroke: var(--muted);
+  }
+
+  .stroke-ink {
+    stroke: var(--ink);
+  }
+
+  .stroke-accent {
+    stroke: var(--accent);
+  }
+
+  .fill-accent {
+    fill: var(--accent);
+  }
+
+  .box-inner {
+    fill: var(--inner);
+    stroke: var(--line);
+    stroke-width: 1.4;
+  }
+
+  .box-surface {
+    fill: var(--surface);
+    stroke: none;
+  }
+
+  .box-surface-stroke {
+    fill: var(--surface);
+    stroke: var(--line);
+    stroke-width: 1.4;
+  }
+
+  .box-soft {
+    fill: color-mix(in srgb, var(--accent) 12%, var(--inner));
+    stroke: var(--accent);
+    stroke-width: 1.25;
+  }
+
+  .box-active-cell {
+    fill: var(--inner);
+    stroke: var(--accent);
+    stroke-width: 1.6;
+  }
+
+  .pulse-ring {
+    fill: color-mix(in srgb, var(--accent) 16%, transparent);
+    animation: visual-pulse 2.8s var(--ease) infinite;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .pulse-soft {
+    animation: visual-breathe 3.2s ease-in-out infinite;
+  }
+
+  .flow {
+    stroke-dasharray: 5 4;
+    animation: visual-flow 1.8s linear infinite;
+  }
+
+  .flow-slow {
+    stroke-dasharray: 4 4;
+    animation: visual-flow 2.8s linear infinite;
+  }
+
+  .txt-ink {
+    fill: var(--ink);
+  }
+
+  .txt-muted {
+    fill: var(--muted);
+  }
+
+  .txt-accent {
+    fill: var(--accent);
+  }
+
+  .txt-accent-ink {
+    fill: var(--accent-ink);
+  }
+
+  .txt-node {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+
+  .txt-val {
+    font-size: 13px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .txt-mono {
+    font-size: 9.5px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.01em;
+  }
+
+  @keyframes visual-flow {
+    from {
+      stroke-dashoffset: 18;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes visual-pulse {
+    0%, 100% {
+      opacity: 0.85;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.25;
+      transform: scale(1.18);
+    }
+  }
+
+  @keyframes visual-breathe {
+    0%, 100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.65;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .flow,
+    .flow-slow,
+    .pulse-ring,
+    .pulse-soft {
+      animation: none;
+    }
+  }
+</style>

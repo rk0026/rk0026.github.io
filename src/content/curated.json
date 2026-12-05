@@ -1,0 +1,288 @@
+[
+  {
+    "id": "sliding-window-vs-two-pointers",
+    "title": {
+      "en": "Sliding Window vs. Two Pointers",
+      "zh": "滑動視窗與雙指標"
+    },
+    "topic": "dsa",
+    "module": {
+      "en": "Sliding Window & Two Pointers",
+      "zh": "滑動視窗與雙指標"
+    },
+    "level": "fundamentals",
+    "order": 1,
+    "format": "reel",
+    "creator": "@algoinsight",
+    "creatorUrl": "https://www.instagram.com/algoinsight/",
+    "platform": "instagram",
+    "sourceUrl": "https://www.instagram.com/algoinsight/",
+    "allowEmbedPreview": true,
+    "visualType": "window",
+    "takeaways": {
+      "en": [
+        "Collapse nested O(n²) subarray scans into O(n) by expanding the right pointer to satisfy a condition and shrinking the left to optimize.",
+        "Works cleanly only when the window invariant is monotonic (adding elements moves state in one predictable direction).",
+        "Use opposite-end two pointers on sorted arrays for pair/triplet sums; use same-direction sliding windows for contiguous ranges."
+      ],
+      "zh": [
+        "透過右指標擴張滿足條件、左指標收縮求極值，將 O(n²) 巢狀子陣列掃描降為 O(n)。",
+        "前提是視窗條件具備單調性（加入元素只會讓狀態往單一方向變化），否則不能直接套用。",
+        "排序陣列的配對問題用對向雙指標，連續區間與子字串題型則用同向滑動視窗。"
+      ]
+    },
+    "tags": ["arrays", "two-pointers", "O(n)"],
+    "savedAt": "2026-04-08",
+    "featured": true
+  },
+  {
+    "id": "bfs-vs-dijkstra-shortest-path",
+    "title": {
+      "en": "BFS Shortest Path vs. Dijkstra's Priority Queue",
+      "zh": "BFS 最短路徑與 Dijkstra 優先佇列"
+    },
+    "topic": "dsa",
+    "module": {
+      "en": "Graph Traversal & Shortest Path",
+      "zh": "圖論遍歷與最短路徑"
+    },
+    "level": "intermediate",
+    "order": 2,
+    "format": "reel",
+    "creator": "@algoinsight",
+    "creatorUrl": "https://www.instagram.com/algoinsight/",
+    "platform": "instagram",
+    "sourceUrl": "https://www.instagram.com/algoinsight/",
+    "allowEmbedPreview": true,
+    "visualType": "tree",
+    "takeaways": {
+      "en": [
+        "When every edge has equal cost, a plain FIFO queue BFS finds shortest paths in O(V + E) by exploring level by level.",
+        "As soon as non-negative edge weights vary, replace the FIFO queue with a min-heap (Dijkstra) to always expand the cheapest frontier in O((V + E) log V).",
+        "Skip stale heap entries on pop and switch to Bellman-Ford if negative edge weights can appear."
+      ],
+      "zh": [
+        "所有邊權重相同時，用一般 FIFO 佇列的 BFS 逐層擴張即可在 O(V + E) 找到最短路徑。",
+        "只要非負邊權重不同，就改用最小堆積實作 Dijkstra，每次優先展開目前成本最低的節點，時間為 O((V + E) log V)。",
+        "從堆積取出過期距離時直接跳過；若圖中可能出現負權重邊，則需改用 Bellman-Ford。"
+      ]
+    },
+    "tags": ["graphs", "shortest-path", "heap"],
+    "savedAt": "2026-03-19",
+    "featured": false
+  },
+  {
+    "id": "rate-limiting-token-vs-leaky-bucket",
+    "title": {
+      "en": "Token Bucket vs. Leaky Bucket Rate Limiting",
+      "zh": "Token Bucket 與 Leaky Bucket 限流比較"
+    },
+    "topic": "system-design",
+    "module": {
+      "en": "API Gateway & Traffic Control",
+      "zh": "API 閘道與流量控制"
+    },
+    "level": "fundamentals",
+    "order": 1,
+    "format": "carousel",
+    "creator": "@algoinsight",
+    "creatorUrl": "https://www.instagram.com/algoinsight/",
+    "platform": "instagram",
+    "sourceUrl": "https://www.instagram.com/algoinsight/",
+    "allowEmbedPreview": true,
+    "visualType": "queue",
+    "takeaways": {
+      "en": [
+        "Token Bucket refills at a steady rate and allows short bursts up to bucket capacity—great for user-facing APIs.",
+        "Leaky Bucket queues requests and drains them at a fixed rate, smoothing spikes before they hit fragile downstream services.",
+        "In distributed gateways, keep counters atomic with Redis Lua scripts to avoid race conditions under concurrency."
+      ],
+      "zh": [
+        "Token Bucket 以固定速率補充代幣並允許短暫突發流量，適合面向使用者的 API。",
+        "Leaky Bucket 以固定速率平滑輸出請求，能有效保護承載力有限的下游服務。",
+        "分散式閘道實作限流時，建議以 Redis Lua 腳本確保計數與扣減的原子性。"
+      ]
+    },
+    "tags": ["api-gateway", "rate-limiting", "scalability"],
+    "savedAt": "2026-04-02",
+    "featured": false
+  },
+  {
+    "id": "consistent-hashing-ring",
+    "title": {
+      "en": "Consistent Hashing & Virtual Nodes",
+      "zh": "一致性雜湊與虛擬節點"
+    },
+    "topic": "system-design",
+    "module": {
+      "en": "Distributed Partitioning & Hashing",
+      "zh": "分散式分片與雜湊"
+    },
+    "level": "advanced",
+    "order": 2,
+    "format": "reel",
+    "creator": "@algoinsight",
+    "creatorUrl": "https://www.instagram.com/algoinsight/",
+    "platform": "instagram",
+    "sourceUrl": "https://www.instagram.com/algoinsight/",
+    "allowEmbedPreview": true,
+    "visualType": "ring",
+    "takeaways": {
+      "en": [
+        "Place both nodes and keys on the same circular hash space so adding or removing a server only remaps roughly K/N keys.",
+        "Assign multiple virtual nodes per physical host to smooth out uneven arc lengths and prevent traffic hotspots.",
+        "Foundational for distributed caches, Redis clusters, and partitioned storage routing without global rehashing."
+      ],
+      "zh": [
+        "將節點與鍵映射到同一個雜湊環上，增減節點時只需搬移約 K/N 筆資料，避免全域重算。",
+        "為每台實體主機配置多個虛擬節點，可拉平區間長度並消除熱點與負載不均。",
+        "是分散式快取、Redis 叢集與資料分片路由的核心基礎。"
+      ]
+    },
+    "tags": ["distributed-systems", "sharding", "hashing"],
+    "savedAt": "2026-04-12",
+    "featured": true
+  },
+  {
+    "id": "cache-aside-and-thundering-herd",
+    "title": {
+      "en": "Cache-Aside, Write-Through & Thundering Herd",
+      "zh": "Cache-Aside、Write-Through 與快取雪崩防護"
+    },
+    "topic": "patterns",
+    "module": {
+      "en": "Caching & Consistency Strategies",
+      "zh": "快取策略與一致性"
+    },
+    "level": "intermediate",
+    "order": 1,
+    "format": "article",
+    "creator": "AlgoInsight",
+    "creatorUrl": "https://algoinsight.io/",
+    "platform": "web",
+    "sourceUrl": "https://algoinsight.io/",
+    "allowEmbedPreview": true,
+    "visualType": "cache",
+    "takeaways": {
+      "en": [
+        "Cache-Aside loads lazily on read misses so the service degrades gracefully if the cache fails, at the cost of a cold-start penalty.",
+        "Write-Through keeps cache and database synchronized on writes, trading higher write latency for fresher reads.",
+        "Pair randomized TTL jitter with singleflight locking to prevent hot-key stampedes from overwhelming the database."
+      ],
+      "zh": [
+        "Cache-Aside 在讀漏時才回源載入，快取失效時仍可降級運作，代價是冷啟動延遲與潛在髒讀。",
+        "Write-Through 寫入時同步更新快取與資料庫，以較高的寫入延遲換取讀取一致性。",
+        "搭配隨機 TTL 抖動與 singleflight 互斥鎖，能防止熱點鍵同時過期引發資料庫雪崩。"
+      ]
+    },
+    "tags": ["caching", "redis", "resilience"],
+    "savedAt": "2026-03-27",
+    "featured": false
+  },
+  {
+    "id": "circuit-breaker-and-retry-backoff",
+    "title": {
+      "en": "Circuit Breaker, Timeouts & Retry Backoff",
+      "zh": "斷路器、逾時控制與指數退避重試"
+    },
+    "topic": "patterns",
+    "module": {
+      "en": "Resilience & Fault Tolerance",
+      "zh": "容錯與服務韌性"
+    },
+    "level": "advanced",
+    "order": 2,
+    "format": "article",
+    "creator": "AlgoInsight",
+    "creatorUrl": "https://algoinsight.io/",
+    "platform": "web",
+    "sourceUrl": "https://algoinsight.io/",
+    "allowEmbedPreview": true,
+    "takeaways": {
+      "en": [
+        "Always pair bounded timeouts with exponential backoff plus full jitter so synchronized retries never amplify a downstream outage.",
+        "A circuit breaker trips from Closed to Open once error rates cross a threshold, failing fast to protect thread pools before probing recovery in Half-Open.",
+        "Restrict automatic retries to idempotent operations (or attach idempotency keys) and enforce a per-service retry budget."
+      ],
+      "zh": [
+        "重試必須搭配明確逾時、指數退避與隨機抖動（full jitter），避免所有客戶端同時重試引發雪崩。",
+        "當錯誤率超標時斷路器從 Closed 切換為 Open 快速失敗以保護執行緒池，冷卻後再進入 Half-Open 探測恢復。",
+        "自動重試只應用於冪等操作（或攜帶 idempotency key），並為服務設定重試配額上限。"
+      ]
+    },
+    "tags": ["resilience", "circuit-breaker", "retries"],
+    "savedAt": "2026-04-14",
+    "featured": false
+  },
+  {
+    "id": "predictive-generative-agentic-ai-systems",
+    "title": {
+      "en": "Predictive vs. Generative vs. Agentic AI Systems",
+      "zh": "預測式、生成式與代理式 AI 系統架構"
+    },
+    "topic": "ai-systems",
+    "module": {
+      "en": "AI System Archetypes",
+      "zh": "AI 系統架構光譜"
+    },
+    "level": "fundamentals",
+    "order": 1,
+    "format": "video",
+    "creator": "@AlgoInsight_io",
+    "creatorUrl": "https://www.youtube.com/@AlgoInsight_io",
+    "platform": "youtube",
+    "sourceUrl": "https://www.youtube.com/@AlgoInsight_io",
+    "allowEmbedPreview": true,
+    "visualType": "pipeline",
+    "takeaways": {
+      "en": [
+        "Predictive systems optimize low-latency scoring and ranking pipelines with deterministic feature stores and offline metrics.",
+        "Generative systems revolve around context assembly (RAG), streaming token latency, caching, and cost-per-request budgets.",
+        "Agentic systems add tool-use loops, state persistence, strict permission guardrails, and continuous online evaluations."
+      ],
+      "zh": [
+        "預測式系統著重低延遲評分與排序管線，核心在特徵庫穩定性與離線評估指標。",
+        "生成式系統的關鍵在於上下文組裝（RAG）、串流首字延遲、語意快取與單次呼叫成本控管。",
+        "代理式系統則多了工具呼叫迴圈、狀態保存、權限護欄與持續性的線上評估機制。"
+      ]
+    },
+    "tags": ["ai-architecture", "llm", "agents"],
+    "savedAt": "2026-03-11",
+    "featured": false
+  },
+  {
+    "id": "rag-chunking-and-hybrid-retrieval",
+    "title": {
+      "en": "RAG Chunking, Hybrid Retrieval & Reranking",
+      "zh": "RAG 文件分塊、混合檢索與重排序"
+    },
+    "topic": "ai-systems",
+    "module": {
+      "en": "Retrieval & Context Engineering",
+      "zh": "檢索管線與上下文工程"
+    },
+    "level": "intermediate",
+    "order": 2,
+    "format": "carousel",
+    "creator": "@algoinsight",
+    "creatorUrl": "https://www.instagram.com/algoinsight/",
+    "platform": "instagram",
+    "sourceUrl": "https://www.instagram.com/algoinsight/",
+    "allowEmbedPreview": true,
+    "takeaways": {
+      "en": [
+        "Chunk along natural document boundaries (headings, paragraphs, code blocks) with modest overlap rather than blind fixed-token slicing.",
+        "Combine lexical BM25 search with dense vector embeddings via Reciprocal Rank Fusion so exact IDs, error codes, and semantic intent all surface.",
+        "Apply a cross-encoder reranker on the top candidates before packing context to maximize precision while keeping prompt token budgets tight."
+      ],
+      "zh": [
+        "優先依標題、段落或程式碼區塊等自然結構分塊並保留適度重疊，避免固定字數硬切破壞語意。",
+        "透過 Reciprocal Rank Fusion 結合 BM25 關鍵字檢索與向量語意檢索，同時兼顧精確代碼查詢與語意匹配。",
+        "送進 LLM 前先以 cross-encoder 對候選結果重排序，在有限的 token 預算內最大化上下文精準度。"
+      ]
+    },
+    "tags": ["rag", "hybrid-search", "reranking"],
+    "savedAt": "2026-04-15",
+    "featured": false
+  }
+]

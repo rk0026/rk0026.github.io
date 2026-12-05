@@ -1,5 +1,6 @@
 import zh from './zh';
 import en from './en';
+import type { CuratedFormat, CuratedLevel, CuratedPlatform, CuratedTopic } from '../lib/curated';
 
 export type Lang = 'zh' | 'en';
 export type Discipline = 'fe' | 'be' | 'infra' | 'ai' | 'sec';
@@ -93,6 +94,39 @@ export type Dict = {
     back: string;
     backHome: string;
     published: string;
+    curated: {
+      label: string;
+      title: string;
+      lead: string;
+      referenceLabel: string;
+      filterLabel: string;
+      allTopics: string;
+      topics: Record<CuratedTopic, string>;
+      formats: Record<CuratedFormat, string>;
+      takeawaysLabel: string;
+      preview: string;
+      openOn: Record<CuratedPlatform, string>;
+      closePreview: string;
+      embedNotice: string;
+      emptyFilter: string;
+      countLabel: (n: number) => string;
+      curriculumLabel: string;
+      tracksHeading: string;
+      deepDiveHeading: string;
+      difficultyHeading: string;
+      allTracks: string;
+      allLevels: string;
+      levels: Record<CuratedLevel, string>;
+      trackDescriptions: Record<CuratedTopic, string>;
+      searchPlaceholder: string;
+      resetFilters: string;
+      writtenLinkLabel: string;
+      lessonUnitLabel: (n: number) => string;
+      trackCountLabel: (n: number) => string;
+      moduleCountLabel: (n: number) => string;
+      mobileTocToggle: string;
+      studyCardBadge: string;
+    };
   };
   contact: { heading: string; greeting: string; mailSubject: string; rows: Array<{ label: string; text: string; href?: string }> };
   footer: { rights: string };

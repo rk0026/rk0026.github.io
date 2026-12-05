@@ -1,5 +1,5 @@
 import { defineCollection, z } from 'astro:content';
-import { glob } from 'astro/loaders';
+import { file, glob } from 'astro/loaders';
 
 const notes = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/notes' }),
@@ -13,4 +13,31 @@ const notes = defineCollection({
   }),
 });
 
-export const collections = { notes };
+const curated = defineCollection({
+  loader: file('src/content/curated.json'),
+  schema: z.object({
+    id: z.string(),
+    title: z.object({ en: z.string(), zh: z.string() }),
+    topic: z.enum(['dsa', 'system-design', 'patterns', 'ai-systems']),
+    module: z.object({ en: z.string(), zh: z.string() }),
+    level: z.enum(['fundamentals', 'intermediate', 'advanced']).default('intermediate'),
+    order: z.number().int().min(1).default(99),
+    format: z.enum(['reel', 'carousel', 'video', 'article']),
+    creator: z.string(),
+    creatorUrl: z.string().url().optional(),
+    platform: z.enum(['instagram', 'youtube', 'web']),
+    sourceUrl: z.string().url(),
+    allowEmbedPreview: z.boolean().default(true),
+    cover: z.string().min(1).optional(),
+    visualType: z.enum(['ring', 'window', 'queue', 'cache', 'tree', 'pipeline']).optional(),
+    takeaways: z.object({
+      en: z.array(z.string()).min(1),
+      zh: z.array(z.string()).min(1),
+    }),
+    tags: z.array(z.string()).default([]),
+    savedAt: z.coerce.date(),
+    featured: z.boolean().default(false),
+  }),
+});
+
+export const collections = { notes, curated };

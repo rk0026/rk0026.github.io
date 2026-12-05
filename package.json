@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "curated:add": "node scripts/add-curated.mjs"
   },
   "dependencies": {
     "astro": "^7.4.7",

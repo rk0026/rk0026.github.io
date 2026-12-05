@@ -5,8 +5,9 @@ import Footer from '../components/Footer.astro';
 import Sidebar from '../components/Sidebar.astro';
 import { t, type Lang } from '../i18n';
 
-interface Props { lang: Lang; current?: Page; title?: string; description?: string; wide?: boolean }
-const { lang, current, title, description, wide = false } = Astro.props;
+interface Props { lang: Lang; current?: Page; title?: string; description?: string; wide?: boolean; fullBleed?: boolean }
+const { lang, current, title, description, wide = false, fullBleed = false } = Astro.props;
+const shellClass = fullBleed ? 'full-shell' : wide ? 'landing-shell' : 'portfolio-shell';
 const d = t(lang);
 const alt = lang === 'en' ? { lang: 'zh-Hant-TW', path: '/zh' } : { lang: 'en', path: '' };
 const bare = Astro.url.pathname.replace(/^\/zh(?=\/)/, '');
@@ -36,8 +37,8 @@ const bare = Astro.url.pathname.replace(/^\/zh(?=\/)/, '');
     </script>
   </head>
   <body>
-    <div class={wide ? 'landing-shell' : 'portfolio-shell'}>
-      {!wide && <Sidebar lang={lang} />}
+    <div class={shellClass}>
+      {!wide && !fullBleed && <Sidebar lang={lang} />}
       <div class="content-panel">
         <TopBar lang={lang} current={current} />
         <slot />
@@ -61,10 +62,13 @@ const bare = Astro.url.pathname.replace(/^\/zh(?=\/)/, '');
   @media(max-width: 999px) { .portfolio-shell { grid-template-columns: 1fr; margin-block: 24px 90px; } }
   .landing-shell { width: min(1200px, calc(100% - 40px)); margin: 32px auto; }
   .landing-shell > .content-panel { padding: 24px 28px; }
+  .full-shell { width: 100%; max-width: none; margin: 0; }
+  .full-shell > .content-panel { min-height: 100dvh; border-radius: 0; padding: 20px clamp(20px, 3vw, 48px) 56px; }
   @media(max-width: 640px) { .landing-shell { width: calc(100% - 24px); margin-block: 16px 90px; } .landing-shell > .content-panel { padding: 20px 16px; } }
   @media(max-width: 640px) {
     .portfolio-shell { width: calc(100% - 24px); gap: 16px; }
     .content-panel { padding: 20px 16px; }
+    .full-shell > .content-panel { padding: 16px 14px 96px; }
     .topbar nav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 10; background: var(--card); border-top: 1px solid var(--line); padding: 10px 6px max(10px, env(safe-area-inset-bottom)); margin: 0; justify-content: center; }
     .topbar nav ul { gap: 0; justify-content: center; }
     .topbar nav a { padding: 8px 7px; font-size: .72rem; }
