@@ -72,6 +72,255 @@
     "featured": false
   },
   {
+    "id": "monotonic-stack-next-greater",
+    "title": {
+      "en": "Monotonic Stack & Next Greater Element",
+      "zh": "單調堆疊與下一個更大元素"
+    },
+    "topic": "dsa",
+    "module": {
+      "en": "Stacks & Monotonic Queues",
+      "zh": "堆疊與單調佇列"
+    },
+    "level": "intermediate",
+    "order": 3,
+    "format": "reel",
+    "creator": "@algoinsight",
+    "creatorUrl": "https://www.instagram.com/algoinsight/",
+    "platform": "instagram",
+    "sourceUrl": "https://www.instagram.com/algoinsight/",
+    "allowEmbedPreview": true,
+    "diagram": {
+      "type": "metrics",
+      "items": [
+        {
+          "label": { "en": "Time", "zh": "時間複雜度" },
+          "value": "O(n)",
+          "accent": true
+        },
+        {
+          "label": { "en": "Space", "zh": "空間複雜度" },
+          "value": "O(n)"
+        },
+        {
+          "label": { "en": "Pattern", "zh": "核心結構" },
+          "value": "LIFO"
+        }
+      ],
+      "note": {
+        "en": "Each index is pushed and popped at most once across the full scan.",
+        "zh": "整趟掃描中，每個索引最多只會入棧與出棧各一次。"
+      }
+    },
+    "takeaways": {
+      "en": [
+        "Maintain a strictly decreasing (or increasing) stack of indices so each incoming element resolves all smaller waiting elements in one pass.",
+        "Amortized runtime stays O(n) despite the inner while-loop because every element enters and leaves the stack at most once.",
+        "Recognize the pattern whenever a problem asks for the nearest greater/smaller neighbor, daily temperatures, or histogram span widths."
+      ],
+      "zh": [
+        "在堆疊中維護嚴格遞減（或遞增）的索引序列，新元素進場時即可一次結算所有被壓制的等待元素。",
+        "雖然程式內含 while 迴圈，但每個元素最多入棧與出棧各一次，攤銷時間複雜度仍是 O(n)。",
+        "只要題目詢問「左右最近較大／較小值」、每日氣溫或直方圖最大矩形寬度，皆可優先套用單調堆疊。"
+      ]
+    },
+    "tags": ["stack", "monotonic", "O(n)"],
+    "savedAt": "2026-04-16",
+    "featured": false
+  },
+  {
+    "id": "binary-search-in-100-seconds",
+    "title": {
+      "en": "Binary Search Algorithm in 100 Seconds",
+      "zh": "100 秒掌握二分搜尋法"
+    },
+    "topic": "dsa",
+    "module": {
+      "en": "Binary Search & Divide-and-Conquer",
+      "zh": "二分搜尋與分治法"
+    },
+    "level": "fundamentals",
+    "order": 4,
+    "format": "video",
+    "creator": "Fireship",
+    "platform": "youtube",
+    "sourceUrl": "https://www.youtube.com/watch?v=MFhxShGxHWc",
+    "allowEmbedPreview": true,
+    "takeaways": {
+      "en": [
+        "Halving the search space on each probe cuts lookup work from O(n) to O(log n) whenever data or a predicate is monotonic.",
+        "Lock down loop invariants—closed [lo, hi] vs. half-open [lo, hi)—and compute mid as lo + (hi - lo) / 2 to avoid off-by-one bugs and overflow.",
+        "Applies far beyond sorted arrays: use binary search on the answer space for capacity planning, log timestamps, and git bisect."
+      ],
+      "zh": [
+        "只要資料有序或判斷條件具單調性，每次探測即可淘汰一半搜尋空間，將時間從 O(n) 壓低至 O(log n)。",
+        "固定區間不變量（閉區間 [lo, hi] 或左閉右開 [lo, hi)）並以 lo + (hi - lo) / 2 計算中點，可避免邊界誤差與溢位。",
+        "不只適用於排序陣列，也常用於「對答案二分」、日誌時間戳定位與 git bisect 除錯。"
+      ]
+    },
+    "tags": ["binary-search", "divide-and-conquer", "O(log n)"],
+    "savedAt": "2026-04-17",
+    "featured": false
+  },
+  {
+    "id": "a-star-pathfinding-introduction",
+    "title": {
+      "en": "Introduction to the A* Pathfinding Algorithm",
+      "zh": "A* 最短路徑演算法互動圖解"
+    },
+    "topic": "dsa",
+    "module": {
+      "en": "Graph Traversal & Shortest Path",
+      "zh": "圖論遍歷與最短路徑"
+    },
+    "level": "intermediate",
+    "order": 5,
+    "format": "article",
+    "creator": "Red Blob Games (Amit Patel)",
+    "platform": "web",
+    "sourceUrl": "https://www.redblobgames.com/pathfinding/a-star/introduction.html",
+    "allowEmbedPreview": true,
+    "diagram": {
+      "type": "compare",
+      "left": {
+        "title": { "en": "BFS / Dijkstra", "zh": "BFS / Dijkstra" },
+        "points": {
+          "en": [
+            "Expands uniformly in all directions",
+            "Ranks frontier by cost g(n) only",
+            "Optimal without a target heuristic"
+          ],
+          "zh": [
+            "向所有方向均勻擴張搜尋前沿",
+            "僅依已走成本 g(n) 排序優先佇列",
+            "不需目標啟發函式即可保證最優"
+          ]
+        }
+      },
+      "right": {
+        "title": { "en": "A* Heuristic", "zh": "A* 啟發式搜尋" },
+        "accent": true,
+        "points": {
+          "en": [
+            "Steers frontier toward the goal",
+            "Prioritizes f(n) = g(n) + h(n)",
+            "Optimal when h(n) never overestimates"
+          ],
+          "zh": [
+            "主動引導搜尋前沿朝目標收斂",
+            "以 f(n) = g(n) + h(n) 決定展開順序",
+            "只要 h(n) 不高估實際距離即最優"
+          ]
+        }
+      }
+    },
+    "takeaways": {
+      "en": [
+        "A* bridges Dijkstra and greedy best-first search by ranking nodes on f(n) = g(n) + h(n)—actual distance traveled plus estimated distance remaining.",
+        "An admissible heuristic (never overestimating true remaining cost, such as Manhattan distance on a 4-way grid) preserves shortest-path optimality while pruning wasted exploration.",
+        "When h(n) = 0, A* collapses back into Dijkstra; tuning heuristic weight lets you trade strict optimality for faster real-time routing."
+      ],
+      "zh": [
+        "A* 以 f(n) = g(n) + h(n) 結合實際已走成本與剩餘預估成本，在 Dijkstra 與貪婪最佳優先搜尋間取得平衡。",
+        "只要啟發函式具可採納性（永不高估真實剩餘距離，例如四向網格的曼哈頓距離），就能大幅剪枝同時維持最短路徑保證。",
+        "當 h(n) = 0 時即退化為 Dijkstra；實務上也可調整啟發權重，以些微最優性換取更快的即時路徑規劃。"
+      ]
+    },
+    "tags": ["graphs", "a-star", "heuristics"],
+    "savedAt": "2026-04-17",
+    "featured": false
+  },
+  {
+    "id": "dynamic-programming-memoization-tabulation",
+    "title": {
+      "en": "Dynamic Programming: Memoization & Tabulation",
+      "zh": "動態規劃：記憶化與狀態轉移完整教學"
+    },
+    "topic": "dsa",
+    "module": {
+      "en": "Dynamic Programming & State Transitions",
+      "zh": "動態規劃與狀態轉移"
+    },
+    "level": "intermediate",
+    "order": 6,
+    "format": "video",
+    "creator": "freeCodeCamp.org (Alvin Zablan)",
+    "platform": "youtube",
+    "sourceUrl": "https://www.youtube.com/watch?v=oBt53YbR9Kk",
+    "allowEmbedPreview": true,
+    "takeaways": {
+      "en": [
+        "Start by sketching the brute-force recursion tree to expose overlapping subproblems, then cache subproblem keys (top-down memoization) to collapse exponential branching.",
+        "Convert to bottom-up tabulation by sizing a table to the state dimensions, seeding base cases, and iterating in dependency order to eliminate recursion stack overhead.",
+        "Distinguish decision (canSum), combinatorics (howSum), and optimization (bestSum) variants early—each determines how state transitions combine child results."
+      ],
+      "zh": [
+        "先畫出暴力遞迴樹找出重複子問題，再以子問題鍵值快取（由上而下記憶化）將指數分支壓回多項式時間。",
+        "轉寫為由下而上填表（Tabulation）時，依狀態維度建表、初始化基底並按相依順序推進，可免除遞迴堆疊開銷。",
+        "拆題時先區分可行性（can）、路徑構造（how）與最優解（best）三種變體，即可快速定出狀態轉移合併規則。"
+      ]
+    },
+    "tags": ["dynamic-programming", "memoization", "tabulation"],
+    "savedAt": "2026-04-17",
+    "featured": false
+  },
+  {
+    "id": "segment-trees-range-queries",
+    "title": {
+      "en": "Segment Trees for Range Queries & Updates",
+      "zh": "線段樹：區間查詢與動態更新"
+    },
+    "topic": "dsa",
+    "module": {
+      "en": "Range Queries & Tree Structures",
+      "zh": "區間查詢與進階樹狀結構"
+    },
+    "level": "advanced",
+    "order": 7,
+    "format": "article",
+    "creator": "CP-Algorithms",
+    "platform": "web",
+    "sourceUrl": "https://cp-algorithms.com/data_structures/segment_tree.html",
+    "allowEmbedPreview": true,
+    "diagram": {
+      "type": "metrics",
+      "items": [
+        {
+          "label": { "en": "Build", "zh": "建樹時間" },
+          "value": "O(n)"
+        },
+        {
+          "label": { "en": "Query / Update", "zh": "查詢／更新" },
+          "value": "O(log n)",
+          "accent": true
+        },
+        {
+          "label": { "en": "Space", "zh": "陣列空間" },
+          "value": "4n"
+        }
+      ],
+      "note": {
+        "en": "Supports any associative merge (sum, min, max, GCD) plus lazy range updates.",
+        "zh": "支援任意具結合律的合併運算（總和、極值、GCD），搭配延遲標記可做區間更新。"
+      }
+    },
+    "takeaways": {
+      "en": [
+        "Precomputing recursive midpoint splits in a flat 4n array answers arbitrary range aggregates and point updates in O(log n)—outperforming prefix sums whenever data mutates.",
+        "Any associative operation (sum, min, max, bitwise, or custom struct summaries) plugs directly into the same merge function.",
+        "Attach lazy propagation tags to defer subtree writes so full range updates also run in O(log n) instead of degrading to O(n)."
+      ],
+      "zh": [
+        "將遞迴二分區間預存於長度 4n 的扁平陣列中，讓動態資料的任意區間聚合與單點修改皆維持 O(log n)，補足前綴和無法修改的限制。",
+        "只要運算符合結合律（總和、最小／最大值或自訂區間狀態結構），都能直接套用相同的節點合併框架。",
+        "加入延遲傳播（Lazy Propagation）標記暫存未下推的修改，就能讓整段區間更新同樣維持 O(log n)。"
+      ]
+    },
+    "tags": ["segment-tree", "range-queries", "data-structures"],
+    "savedAt": "2026-04-17",
+    "featured": false
+  },
+  {
     "id": "rate-limiting-token-vs-leaky-bucket",
     "title": {
       "en": "Token Bucket vs. Leaky Bucket Rate Limiting",
@@ -84,11 +333,11 @@
     },
     "level": "fundamentals",
     "order": 1,
-    "format": "carousel",
-    "creator": "@algoinsight",
-    "creatorUrl": "https://www.instagram.com/algoinsight/",
-    "platform": "instagram",
-    "sourceUrl": "https://www.instagram.com/algoinsight/",
+    "format": "article",
+    "creator": "Stripe Engineering",
+    "creatorUrl": "https://stripe.com/blog/engineering",
+    "platform": "web",
+    "sourceUrl": "https://stripe.com/blog/rate-limiters",
     "allowEmbedPreview": true,
     "visualType": "queue",
     "takeaways": {
@@ -120,13 +369,12 @@
     },
     "level": "advanced",
     "order": 2,
-    "format": "reel",
-    "creator": "@algoinsight",
-    "creatorUrl": "https://www.instagram.com/algoinsight/",
-    "platform": "instagram",
-    "sourceUrl": "https://www.instagram.com/algoinsight/",
+    "format": "video",
+    "creator": "ByteByteGo",
+    "creatorUrl": "https://www.youtube.com/@ByteByteGo",
+    "platform": "youtube",
+    "sourceUrl": "https://www.youtube.com/watch?v=UF9Iqmg94tk",
     "allowEmbedPreview": true,
-    "visualType": "ring",
     "takeaways": {
       "en": [
         "Place both nodes and keys on the same circular hash space so adding or removing a server only remaps roughly K/N keys.",
@@ -142,6 +390,213 @@
     "tags": ["distributed-systems", "sharding", "hashing"],
     "savedAt": "2026-04-12",
     "featured": true
+  },
+  {
+    "id": "idempotency-keys-retries",
+    "title": {
+      "en": "Idempotency Keys & Safe Retries",
+      "zh": "冪等鍵設計與安全重試機制"
+    },
+    "topic": "system-design",
+    "module": {
+      "en": "Distributed Reliability",
+      "zh": "分散式一致性與防重送"
+    },
+    "level": "intermediate",
+    "order": 3,
+    "format": "article",
+    "creator": "Stripe Engineering",
+    "creatorUrl": "https://stripe.com/blog/idempotency",
+    "platform": "web",
+    "sourceUrl": "https://stripe.com/blog/idempotency",
+    "allowEmbedPreview": true,
+    "takeaways": {
+      "en": [
+        "Have clients generate a unique Idempotency-Key (UUID) per logical mutation so network timeouts can be retried without double-charging.",
+        "Commit the idempotency record and business state inside the same ACID database transaction, storing the serialized response for instant replay.",
+        "Hash the request payload alongside the key to reject accidental key reuse with different parameters, and expire completed keys after a bounded TTL."
+      ],
+      "zh": [
+        "由客戶端針對每次邏輯寫入產生唯一 Idempotency-Key（UUID），讓網路逾時後的重試不會造成重複扣款或重複建單。",
+        "在同一個資料庫交易中同時寫入業務狀態與冪等紀錄並保存回應快照，後續重送可直接安全重播結果。",
+        "將請求參數雜湊與冪等鍵一併驗證以防誤用相同鍵值，並為已完成的紀錄設定合理的 TTL 過期清理。"
+      ]
+    },
+    "tags": ["idempotency", "retries", "api-design"],
+    "savedAt": "2026-04-16",
+    "featured": false
+  },
+  {
+    "id": "apache-kafka-architecture-3-minutes",
+    "title": {
+      "en": "Apache Kafka Architecture in 3 Minutes",
+      "zh": "3 分鐘看懂 Apache Kafka 核心架構"
+    },
+    "topic": "system-design",
+    "module": {
+      "en": "Event Streaming & Message Brokers",
+      "zh": "事件串流與訊息佇列"
+    },
+    "level": "fundamentals",
+    "order": 4,
+    "format": "video",
+    "creator": "ByteByteGo",
+    "creatorUrl": "https://www.youtube.com/@ByteByteGo",
+    "platform": "youtube",
+    "sourceUrl": "https://www.youtube.com/watch?v=HZklgPkboro",
+    "allowEmbedPreview": true,
+    "takeaways": {
+      "en": [
+        "Topics split into ordered, append-only partition logs distributed across brokers so sequential disk I/O and zero-copy reads sustain high throughput.",
+        "Consumer groups scale processing horizontally by assigning each partition to one consumer instance, while independent groups replay the same stream via their own offsets.",
+        "Pick partition keys intentionally (e.g., user or order ID) to guarantee strict per-entity ordering without creating hot partitions."
+      ],
+      "zh": [
+        "Topic 拆分為分散在多台 Broker 上的有序附加日誌分區（Partition），透過循序磁碟讀寫與零拷貝達成高吞吐。",
+        "同一 Consumer Group 內每個分區僅交由單一消費者處理以水平擴展，不同群組則能依各自 Offset 獨立重播事件流。",
+        "設計 Partition Key（如訂單或使用者 ID）時須兼顧單一實體的嚴格順序與流量均勻，避免熱點分區。"
+      ]
+    },
+    "tags": ["kafka", "event-streaming", "messaging"],
+    "savedAt": "2026-04-17",
+    "featured": false
+  },
+  {
+    "id": "l4-vs-l7-load-balancing-haproxy",
+    "title": {
+      "en": "Layer 4 vs. Layer 7 Load Balancing (HAProxy)",
+      "zh": "L4 與 L7 負載平衡原理解析（HAProxy）"
+    },
+    "topic": "system-design",
+    "module": {
+      "en": "Networking & Load Balancing",
+      "zh": "網路傳輸與負載平衡"
+    },
+    "level": "intermediate",
+    "order": 5,
+    "format": "video",
+    "creator": "Hussein Nasser",
+    "platform": "youtube",
+    "sourceUrl": "https://www.youtube.com/watch?v=aKMLgFVxZYk",
+    "allowEmbedPreview": true,
+    "takeaways": {
+      "en": [
+        "Layer 4 balancers forward raw TCP/UDP packets without decrypting payloads—minimal CPU and latency, but routing stays pinned per connection.",
+        "Layer 7 proxies terminate TLS and inspect HTTP paths, headers, and cookies to enable smart routing, retries, caching, and backend connection pooling.",
+        "Watch out for long-lived HTTP/2 or gRPC streams behind an L4 proxy: new requests multiplex over one TCP socket and stick to a single backend unless L7 distributes per RPC."
+      ],
+      "zh": [
+        "L4 負載平衡直接轉發 TCP/UDP 封包而不解析應用層內容，延遲與 CPU 開銷極低，但只能以連線為單位分流。",
+        "L7 代理會終止 TLS 並解析 HTTP 路徑、標頭與 Cookie，支援內容路由、重試、快取與後端連線池複用。",
+        "長連線的 HTTP/2 或 gRPC 若只經過 L4 代理，多工請求會全部黏在同一台後端，需靠 L7 才能做到逐請求分發。"
+      ]
+    },
+    "tags": ["load-balancing", "networking", "haproxy"],
+    "savedAt": "2026-04-17",
+    "featured": false
+  },
+  {
+    "id": "google-sre-service-level-objectives",
+    "title": {
+      "en": "Service Level Objectives (SLIs, SLOs & Error Budgets)",
+      "zh": "服務水準目標（SLI、SLO 與錯誤預算）"
+    },
+    "topic": "system-design",
+    "module": {
+      "en": "Reliability Engineering & SLOs",
+      "zh": "可靠性工程與 SLO 治理"
+    },
+    "level": "fundamentals",
+    "order": 6,
+    "format": "article",
+    "creator": "Google SRE Book",
+    "platform": "web",
+    "sourceUrl": "https://sre.google/sre-book/service-level-objectives/",
+    "allowEmbedPreview": true,
+    "diagram": {
+      "type": "metrics",
+      "items": [
+        {
+          "label": { "en": "99.9% SLO", "zh": "99.9% 可用性" },
+          "value": "43.8m/mo"
+        },
+        {
+          "label": { "en": "99.95% SLO", "zh": "99.95% 可用性" },
+          "value": "21.9m/mo"
+        },
+        {
+          "label": { "en": "99.99% SLO", "zh": "99.99% 可用性" },
+          "value": "4.38m/mo",
+          "accent": true
+        }
+      ],
+      "note": {
+        "en": "Error budget = 100% − SLO; spend it on launches or freeze releases when depleted.",
+        "zh": "錯誤預算 = 100% − SLO；有餘裕時加速發版，耗盡時優先修復穩定性。"
+      }
+    },
+    "takeaways": {
+      "en": [
+        "Separate user-facing measurements (SLIs: availability, p99 latency), internal targets (SLOs), and external contractual penalties (SLAs) with a safety margin between SLO and SLA.",
+        "Every extra nine multiplies operational cost—aim for the minimum reliability users actually notice instead of chasing 100%.",
+        "Turn the remaining error budget into a shared policy: ship features while budget remains, and pause risky rollouts once burn rate spikes."
+      ],
+      "zh": [
+        "清楚區分使用者體驗指標（SLI：可用率、p99 延遲）、內部目標（SLO）與對外合約（SLA），並在 SLO 與 SLA 間預留緩衝。",
+        "每多追求一個 9 都會讓維運與架構成本倍增，目標應設在使用者真正有感的最低門檻，而非盲目追求 100%。",
+        "將剩餘錯誤預算化為團隊共識：預算充足時推動功能發版，消耗過快時暫緩高風險變更並優先補強可靠性。"
+      ]
+    },
+    "tags": ["sre", "slo", "error-budget"],
+    "savedAt": "2026-04-17",
+    "featured": false
+  },
+  {
+    "id": "aws-timeouts-retries-backoff-jitter",
+    "title": {
+      "en": "Timeouts, Retries, and Backoff with Jitter",
+      "zh": "逾時控制、重試與隨機抖動退避"
+    },
+    "topic": "system-design",
+    "module": {
+      "en": "Overload Control & Fault Isolation",
+      "zh": "過載保護與故障隔離"
+    },
+    "level": "advanced",
+    "order": 7,
+    "format": "article",
+    "creator": "AWS Builders' Library (Marc Brooker)",
+    "platform": "web",
+    "sourceUrl": "https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/",
+    "allowEmbedPreview": true,
+    "diagram": {
+      "type": "flow",
+      "steps": [
+        { "label": "Request", "sub": "Bounded" },
+        { "label": "Timeout", "sub": "Fail Fast" },
+        { "label": "Backoff+Jitter", "sub": "Spread Load", "highlight": true },
+        { "label": "Retry Budget", "sub": "Cap Storms" }
+      ],
+      "note": {
+        "en": "Randomize backoff intervals and cap total retry ratio to stop cascading retry storms.",
+        "zh": "以隨機抖動打散重試波峰，並限制整體重試比例以阻斷連鎖雪崩。"
+      }
+    },
+    "takeaways": {
+      "en": [
+        "Naive exponential backoff without jitter synchronizes failing clients into correlated traffic waves that keep an overloaded dependency pinned down.",
+        "Cap retries per client and enforce a service-wide retry budget (e.g., <=10% of normal traffic) so retry amplification cannot multiply across microservice hops.",
+        "Prefer retrying only at a single layer—usually closest to the caller—and pair tight per-attempt timeouts with overall request deadlines."
+      ],
+      "zh": [
+        "沒有隨機抖動的純指數退避會讓大量失敗客戶端同步重試，形成反覆衝擊波使過載下游無法恢復。",
+        "除了限制單一請求重試次數，更應設定全服務重試預算（如正常流量的 10% 上限），避免多層微服務逐層放大重試流量。",
+        "原則上只在單一層級（多半是最接近呼叫端處）執行重試，並同時搭配單次逾時與整條請求的總截止時間。"
+      ]
+    },
+    "tags": ["retries", "jitter", "fault-isolation"],
+    "savedAt": "2026-04-17",
+    "featured": false
   },
   {
     "id": "cache-aside-and-thundering-herd",
@@ -193,11 +648,24 @@
     "level": "advanced",
     "order": 2,
     "format": "article",
-    "creator": "AlgoInsight",
-    "creatorUrl": "https://algoinsight.io/",
+    "creator": "Microsoft Azure Architecture",
+    "creatorUrl": "https://learn.microsoft.com/en-us/azure/architecture/patterns/",
     "platform": "web",
-    "sourceUrl": "https://algoinsight.io/",
+    "sourceUrl": "https://learn.microsoft.com/en-us/azure/architecture/patterns/circuit-breaker",
     "allowEmbedPreview": true,
+    "diagram": {
+      "type": "flow",
+      "steps": [
+        { "label": "Client" },
+        { "label": "Breaker", "sub": "Closed / Open", "highlight": true },
+        { "label": "Backoff", "sub": "Full Jitter" },
+        { "label": "Service", "sub": "Idempotent" }
+      ],
+      "note": {
+        "en": "Fail fast while Open, then probe recovery in Half-Open.",
+        "zh": "開啟狀態快速失敗，冷卻後進入 Half-Open 探測恢復。"
+      }
+    },
     "takeaways": {
       "en": [
         "Always pair bounded timeouts with exponential backoff plus full jitter so synchronized retries never amplify a downstream outage.",
@@ -212,6 +680,203 @@
     },
     "tags": ["resilience", "circuit-breaker", "retries"],
     "savedAt": "2026-04-14",
+    "featured": false
+  },
+  {
+    "id": "10-design-patterns-in-10-minutes",
+    "title": {
+      "en": "10 Design Patterns Explained in 10 Minutes",
+      "zh": "10 分鐘掌握十大經典設計模式"
+    },
+    "topic": "patterns",
+    "module": {
+      "en": "Core Software Design Patterns",
+      "zh": "核心軟體設計模式"
+    },
+    "level": "fundamentals",
+    "order": 3,
+    "format": "video",
+    "creator": "Fireship",
+    "platform": "youtube",
+    "sourceUrl": "https://www.youtube.com/watch?v=tv-_1er1mWI",
+    "allowEmbedPreview": true,
+    "takeaways": {
+      "en": [
+        "Group classic patterns by the coupling problem they solve: Creational (Factory, Builder), Structural (Facade, Proxy), and Behavioral (Observer, Mediator, State).",
+        "Modern TypeScript/JavaScript idioms often replace boilerplate class hierarchies with module singletons, Proxy traps, and event emitters.",
+        "Reach for a pattern only when variation axes are already real—premature abstraction obscures simple control flow."
+      ],
+      "zh": [
+        "依欲解耦的問題歸類經典模式：建立型（Factory、Builder）、結構型（Facade、Proxy）與行為型（Observer、Mediator、State）。",
+        "現代 TypeScript/JavaScript 常能以模組單例、Proxy 攔截器與事件訂閱取代冗長的類別繼承樣板。",
+        "唯有變化軸線真實存在時才引入模式，過早抽象只會稀釋原本直覺的控制流程。"
+      ]
+    },
+    "tags": ["design-patterns", "oop", "typescript"],
+    "savedAt": "2026-04-17",
+    "featured": false
+  },
+  {
+    "id": "8-design-patterns-every-developer-should-know",
+    "title": {
+      "en": "8 Design Patterns Every Developer Should Know",
+      "zh": "工程師必懂的 8 大設計模式"
+    },
+    "topic": "patterns",
+    "module": {
+      "en": "Core Software Design Patterns",
+      "zh": "核心軟體設計模式"
+    },
+    "level": "fundamentals",
+    "order": 4,
+    "format": "video",
+    "creator": "NeetCode",
+    "platform": "youtube",
+    "sourceUrl": "https://www.youtube.com/watch?v=tAuRQs_d9F8",
+    "allowEmbedPreview": true,
+    "takeaways": {
+      "en": [
+        "Strategy and Adapter do most of the heavy lifting in production codebases—swapping algorithms behind a clean interface and isolating third-party SDK contracts.",
+        "Facade simplifies noisy multi-service workflows into a single narrow entry point without locking callers out of lower-level components.",
+        "Observer decouples publishers from subscribers, but requires explicit lifecycle cleanup to avoid memory leaks and hidden call chains."
+      ],
+      "zh": [
+        "實務專案中最常派上用場的是 Strategy 與 Adapter：前者以統一介面切換演算法，後者隔離外部 SDK 的契約變動。",
+        "Facade 能把繁雜的跨模組流程收斂成單一精簡入口，同時保留底層元件獨立演進的彈性。",
+        "Observer 可徹底解耦發佈端與訂閱端，但務必管理取消訂閱生命週期，避免記憶體洩漏與隱晦呼叫鏈。"
+      ]
+    },
+    "tags": ["design-patterns", "architecture", "clean-code"],
+    "savedAt": "2026-04-17",
+    "featured": false
+  },
+  {
+    "id": "refactoring-guru-design-patterns-catalog",
+    "title": {
+      "en": "Design Patterns Visual Catalog",
+      "zh": "設計模式圖解目錄"
+    },
+    "topic": "patterns",
+    "module": {
+      "en": "Core Software Design Patterns",
+      "zh": "核心軟體設計模式"
+    },
+    "level": "fundamentals",
+    "order": 5,
+    "format": "article",
+    "creator": "Refactoring.Guru",
+    "platform": "web",
+    "sourceUrl": "https://refactoring.guru/design-patterns/catalog",
+    "allowEmbedPreview": true,
+    "diagram": {
+      "type": "metrics",
+      "items": [
+        {
+          "label": { "en": "Creational", "zh": "建立型" },
+          "value": "5"
+        },
+        {
+          "label": { "en": "Structural", "zh": "結構型" },
+          "value": "7"
+        },
+        {
+          "label": { "en": "Behavioral", "zh": "行為型" },
+          "value": "11"
+        },
+        {
+          "label": { "en": "Total", "zh": "經典總計" },
+          "value": "23",
+          "accent": true
+        }
+      ],
+      "note": {
+        "en": "GoF reference catalog with UML intent, trade-offs, and cross-language implementations.",
+        "zh": "涵蓋 23 種 GoF 模式的意圖、UML 結構、權衡取捨與多語言實作範例。"
+      }
+    },
+    "takeaways": {
+      "en": [
+        "Use the catalog as a diagnostic index during code reviews—match a recurring smell (rigid constructors, sprawling conditionals, leaky integrations) to its intent rather than memorizing UML.",
+        "Every pattern trades simplicity for extensibility along one specific axis; check the 'Relations with Other Patterns' notes to avoid confusing Decorator, Proxy, and Adapter.",
+        "Shared pattern vocabulary compresses design discussions into precise, unambiguous shorthand across languages."
+      ],
+      "zh": [
+        "將目錄當作 Code Review 的問題索引：針對僵化建構、龐大條件分支或外洩介面等壞味道對照模式意圖，而非死背 UML。",
+        "每個模式都是以額外間接層換取特定維度的擴充性，善用「與其他模式的差異」章節分辨 Decorator、Proxy 與 Adapter。",
+        "建立共通的模式語彙，能讓跨語言與跨團隊的架構討論迅速對焦在核心取捨上。"
+      ]
+    },
+    "tags": ["design-patterns", "gof", "refactoring"],
+    "savedAt": "2026-04-17",
+    "featured": false
+  },
+  {
+    "id": "saga-distributed-transaction-pattern",
+    "title": {
+      "en": "Saga Distributed Transaction Pattern",
+      "zh": "Saga 分散式交易與補償模式"
+    },
+    "topic": "patterns",
+    "module": {
+      "en": "Distributed Data & Resilience Patterns",
+      "zh": "分散式資料與容錯模式"
+    },
+    "level": "advanced",
+    "order": 6,
+    "format": "article",
+    "creator": "Microsoft Azure Architecture Center",
+    "creatorUrl": "https://learn.microsoft.com/en-us/azure/architecture/patterns/",
+    "platform": "web",
+    "sourceUrl": "https://learn.microsoft.com/en-us/azure/architecture/patterns/saga",
+    "allowEmbedPreview": true,
+    "diagram": {
+      "type": "compare",
+      "left": {
+        "title": { "en": "Choreography", "zh": "編舞式（事件驅動）" },
+        "points": {
+          "en": [
+            "Services react to domain events",
+            "No central coordinator bottleneck",
+            "Harder to trace cyclic workflows"
+          ],
+          "zh": [
+            "各服務透過領域事件自主接續",
+            "無單一協調器瓶頸、耦合度低",
+            "流程複雜時較難追蹤與避免循環"
+          ]
+        }
+      },
+      "right": {
+        "title": { "en": "Orchestration", "zh": "編排式（中央協調）" },
+        "accent": true,
+        "points": {
+          "en": [
+            "Central state machine drives steps",
+            "Clear visibility & compensation order",
+            "Keep orchestrator free of business logic"
+          ],
+          "zh": [
+            "由中央狀態機明確驅動各步驟",
+            "流程可視性高、補償順序清晰",
+            "需避免協調器膨脹成上帝服務"
+          ]
+        }
+      }
+    },
+    "takeaways": {
+      "en": [
+        "Replace blocking two-phase commits across microservices with a sequence of local ACID transactions paired with explicit compensating actions on failure.",
+        "Design every forward step and compensating handler to be idempotent and retryable, and use the Transactional Outbox pattern so DB writes and event publishes never diverge.",
+        "Because Sagas give up full isolation, guard against dirty reads with semantic locks (e.g., PENDING status) until the workflow settles."
+      ],
+      "zh": [
+        "以一連串本地 ACID 交易搭配失敗時的補償動作取代跨服務兩階段提交（2PC），避免長時間分散式鎖定。",
+        "每個正向步驟與補償動作都必須設計成冪等且可重試，並搭配 Transactional Outbox 確保資料庫寫入與事件發佈一致。",
+        "Saga 放寬了交易隔離性，實務上需透過語意鎖（如 PENDING 中介狀態）避免其他請求讀到未定案的中間資料。"
+      ]
+    },
+    "tags": ["saga", "distributed-transactions", "microservices"],
+    "savedAt": "2026-04-17",
     "featured": false
   },
   {
@@ -269,6 +934,40 @@
     "platform": "instagram",
     "sourceUrl": "https://www.instagram.com/algoinsight/",
     "allowEmbedPreview": true,
+    "diagram": {
+      "type": "compare",
+      "left": {
+        "title": { "en": "BM25 Lexical", "zh": "BM25 關鍵字檢索" },
+        "points": {
+          "en": [
+            "Exact IDs & error codes",
+            "Zero embedding latency",
+            "Misses semantic paraphrases"
+          ],
+          "zh": [
+            "精準命中代碼與錯誤碼",
+            "無須向量化、延遲極低",
+            "難以涵蓋同義改寫查詢"
+          ]
+        }
+      },
+      "right": {
+        "title": { "en": "Dense Vector", "zh": "向量語意檢索" },
+        "accent": true,
+        "points": {
+          "en": [
+            "Matches semantic intent",
+            "Handles cross-lingual queries",
+            "Best with RRF + reranking"
+          ],
+          "zh": [
+            "捕捉查詢背後的語意意圖",
+            "支援跨語言與上下文召回",
+            "搭配 RRF 與重排序最準確"
+          ]
+        }
+      }
+    },
     "takeaways": {
       "en": [
         "Chunk along natural document boundaries (headings, paragraphs, code blocks) with modest overlap rather than blind fixed-token slicing.",
@@ -283,6 +982,189 @@
     },
     "tags": ["rag", "hybrid-search", "reranking"],
     "savedAt": "2026-04-15",
+    "featured": false
+  },
+  {
+    "id": "transformers-visual-intro-3blue1brown",
+    "title": {
+      "en": "Transformers, the Tech Behind LLMs (Visual Intro)",
+      "zh": "Transformer 與 GPT 核心原理視覺化導論"
+    },
+    "topic": "ai-systems",
+    "module": {
+      "en": "LLM Foundations & Inference",
+      "zh": "大型語言模型與推論基礎"
+    },
+    "level": "fundamentals",
+    "order": 3,
+    "format": "video",
+    "creator": "3Blue1Brown",
+    "platform": "youtube",
+    "sourceUrl": "https://www.youtube.com/watch?v=wjZofJX0v4M",
+    "allowEmbedPreview": true,
+    "takeaways": {
+      "en": [
+        "Text enters as subword token embeddings in high-dimensional space, then alternates through Attention (routing context across tokens) and MLP layers (storing knowledge) to predict the next token distribution.",
+        "Because self-attention relates every token in the window, long prompts drive quadratic prefill work and linear KV-cache memory growth during decoding.",
+        "Temperature reshapes softmax logits at sampling time—lower values tighten determinism for structured outputs, while higher values widen creative diversity."
+      ],
+      "zh": [
+        "文字先映射為高維子詞向量，再交替通過 Attention（跨 Token 傳遞上下文）與 MLP 層（萃取儲存知識），最終輸出下一個 Token 的機率分佈。",
+        "自注意力機制讓視窗內每個 Token 彼此互動，因此長上下文會直接推升 Prefill 計算量與解碼時的 KV-Cache 記憶體開銷。",
+        "Temperature 在取樣階段調整 Softmax 分佈：調低可提升結構化輸出的穩定度，調高則增加生成多樣性。"
+      ]
+    },
+    "tags": ["transformers", "llm", "attention"],
+    "savedAt": "2026-04-17",
+    "featured": false
+  },
+  {
+    "id": "deep-dive-into-llms-karpathy",
+    "title": {
+      "en": "Deep Dive into LLMs like ChatGPT",
+      "zh": "深入解析像 ChatGPT 的大型語言模型全棧流程"
+    },
+    "topic": "ai-systems",
+    "module": {
+      "en": "LLM Foundations & Inference",
+      "zh": "大型語言模型與推論基礎"
+    },
+    "level": "intermediate",
+    "order": 4,
+    "format": "video",
+    "creator": "Andrej Karpathy",
+    "platform": "youtube",
+    "sourceUrl": "https://www.youtube.com/watch?v=7xTGNNLPyMI",
+    "allowEmbedPreview": true,
+    "takeaways": {
+      "en": [
+        "Modern chat models pass through three distinct stages: internet-scale pretraining (base model), supervised fine-tuning on curated dialogues, and reinforcement learning (RLHF / verifiable rewards).",
+        "Subword BPE tokenization explains notorious edge cases—spelling, character counting, and trailing whitespace quirks all stem from how text chunks into token IDs.",
+        "Models allocate fixed compute per generated token, so offloading exact math, search, and verification to tools or chain-of-thought beats expecting single-pass recall."
+      ],
+      "zh": [
+        "現代對話模型歷經三大階段：大規模語料預訓練（基礎模型）、高品質對話微調（SFT）與強化學習對齊（RLHF／可驗證獎勵）。",
+        "BPE 子詞切分直接解釋了許多常見怪象：拼字、算字元數與空白差異，根源都在文字轉為 Token ID 的切分邊界。",
+        "模型每產生一個 Token 的運算量有限，將精確計算、檢索與驗證外包給工具或推理步驟，遠比要求單步硬背可靠。"
+      ]
+    },
+    "tags": ["llm", "tokenization", "rlhf"],
+    "savedAt": "2026-04-17",
+    "featured": false
+  },
+  {
+    "id": "anthropic-building-effective-agents",
+    "title": {
+      "en": "Building Effective Agents",
+      "zh": "建構高效能 AI Agent 的工程模式"
+    },
+    "topic": "ai-systems",
+    "module": {
+      "en": "Agentic Workflows & Guardrails",
+      "zh": "代理工作流與安全護欄"
+    },
+    "level": "intermediate",
+    "order": 5,
+    "format": "article",
+    "creator": "Anthropic Engineering",
+    "platform": "web",
+    "sourceUrl": "https://www.anthropic.com/research/building-effective-agents",
+    "allowEmbedPreview": true,
+    "diagram": {
+      "type": "compare",
+      "left": {
+        "title": { "en": "Workflows", "zh": "確定性工作流" },
+        "points": {
+          "en": [
+            "Code orchestrates fixed LLM steps",
+            "Predictable latency, cost & testing",
+            "Routing, chaining & parallelization"
+          ],
+          "zh": [
+            "由程式碼固定編排 LLM 呼叫步驟",
+            "延遲、成本與測試結果高度可控",
+            "適用路由、串接與平行化任務"
+          ]
+        }
+      },
+      "right": {
+        "title": { "en": "Autonomous Agents", "zh": "自主式 Agent" },
+        "accent": true,
+        "points": {
+          "en": [
+            "LLM plans & selects tool loops",
+            "Handles open-ended multi-step tasks",
+            "Needs sandboxing & step caps"
+          ],
+          "zh": [
+            "由模型動態規劃並決定工具迴圈",
+            "適合開放式、步數未知的複雜任務",
+            "必備沙盒隔離、停止條件與護欄"
+          ]
+        }
+      }
+    },
+    "takeaways": {
+      "en": [
+        "Start with the simplest composable workflow (prompt chaining, routing, parallelization, or evaluator-optimizer) and escalate to open-ended autonomous loops only when task paths are truly unpredictable.",
+        "Invest as heavily in the Agent-Computer Interface (clear tool schemas, edge-case examples, forgiving parameter formats) as in prompt wording itself.",
+        "Favor direct LLM API primitives over heavy abstraction frameworks until you have verified where orchestration actually adds value."
+      ],
+      "zh": [
+        "優先採用簡單可組合的工作流（提示串接、路由、平行化或評估優化迴圈），僅在任務路徑高度不可預測時才升級為自主 Agent。",
+        "工具介面（ACI）的設計與 Prompt 同等重要：精準的 Schema、清楚的參數範例與防呆格式能顯著降低工具呼叫失敗率。",
+        "初期直接以原生模型 API 搭配輕量程式碼組合即可，避免過早引入厚重框架掩蓋底層提示與除錯訊號。"
+      ]
+    },
+    "tags": ["agents", "workflows", "tool-use"],
+    "savedAt": "2026-04-17",
+    "featured": false
+  },
+  {
+    "id": "chip-huyen-generative-ai-platform",
+    "title": {
+      "en": "Building A Generative AI Platform",
+      "zh": "建構生產級生成式 AI 平台架構"
+    },
+    "topic": "ai-systems",
+    "module": {
+      "en": "AI Platform & Production Ops",
+      "zh": "AI 平台架構與上線維運"
+    },
+    "level": "advanced",
+    "order": 6,
+    "format": "article",
+    "creator": "Chip Huyen",
+    "platform": "web",
+    "sourceUrl": "https://huyenchip.com/2024/07/25/building-a-generative-ai-platform.html",
+    "allowEmbedPreview": true,
+    "diagram": {
+      "type": "flow",
+      "steps": [
+        { "label": "Context/RAG", "sub": "Retrieval" },
+        { "label": "Guardrails", "sub": "I/O Safety" },
+        { "label": "Model Gateway", "sub": "Route & Limit", "highlight": true },
+        { "label": "Cache & Eval", "sub": "Observability" }
+      ],
+      "note": {
+        "en": "Layer context assembly, safety checks, routing, caching, and tracing incrementally.",
+        "zh": "依系統規模漸進堆疊上下文檢索、安全護欄、模型閘道、快取與線上追蹤。"
+      }
+    },
+    "takeaways": {
+      "en": [
+        "Production GenAI stacks evolve layer by layer: begin with context assembly and evaluation, then add input/output guardrails, a centralized model gateway, and exact/semantic caching.",
+        "A model gateway decouples product code from individual providers—centralizing API keys, rate limits, fallback routing, and per-tenant cost tracking.",
+        "Pair structured request/response tracing with automated evals and user feedback signals so prompt or model regressions surface before users churn."
+      ],
+      "zh": [
+        "生產級 GenAI 平台應循序演進：先穩固上下文檢索與評估基準，再逐步導入輸入／輸出護欄、統一模型閘道與快取層。",
+        "模型閘道將產品邏輯與各家供應商解耦，集中管理金鑰、限流、容錯備援路由與各租戶 Token 成本歸因。",
+        "結合完整呼叫鏈追蹤、自動化評估與使用者回饋訊號，才能在模型或提示詞異動時及早攔截品質退化。"
+      ]
+    },
+    "tags": ["ai-platform", "guardrails", "observability"],
+    "savedAt": "2026-04-17",
     "featured": false
   }
 ]

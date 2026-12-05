@@ -13,6 +13,7 @@ import {
   type CuratedTopic,
   type EmbedTarget,
 } from '../lib/curated';
+import CuratedDiagram from './CuratedDiagram.astro';
 import CuratedVisual from './CuratedVisual.astro';
 
 export type WrittenCategorySummary = {
@@ -117,6 +118,7 @@ const tracks: TrackGroup[] = CURATED_TOPICS.map((topic) => {
     const media = resolveCardMedia({
       cover: data.cover,
       sourceUrl: data.sourceUrl,
+      diagram: data.diagram,
       visualType: data.visualType,
     });
 
@@ -258,60 +260,62 @@ const clearSearchLabel = lang === 'zh' ? '清除搜尋' : 'Clear search';
         </summary>
 
         <div class="sidebar-panel">
-          <div class="sidebar-group">
+          <div class="sidebar-group sidebar-group--tracks">
             <p class="sidebar-heading">{c.tracksHeading}</p>
 
-            <button
-              type="button"
-              class="track-btn track-btn--all"
-              data-track-filter="all"
-              aria-pressed="true"
-            >
-              <span class="track-btn-main">
-                <span class="track-num track-num--all" aria-hidden="true">All</span>
-                <span class="track-name">{c.allTracks}</span>
-              </span>
-              <span class="track-count">{totalLessons}</span>
-            </button>
+            <div class="sidebar-tracks-scroll">
+              <button
+                type="button"
+                class="track-btn track-btn--all"
+                data-track-filter="all"
+                aria-pressed="true"
+              >
+                <span class="track-btn-main">
+                  <span class="track-num track-num--all" aria-hidden="true">All</span>
+                  <span class="track-name">{c.allTracks}</span>
+                </span>
+                <span class="track-count">{totalLessons}</span>
+              </button>
 
-            <ol class="track-nav-list">
-              {tracks.map((track) => (
-                <li class="track-nav-item" data-nav-track={track.id}>
-                  <button
-                    type="button"
-                    class="track-btn"
-                    data-track-filter={track.id}
-                    aria-pressed="false"
-                  >
-                    <span class="track-btn-main">
-                      <span class="track-num">{track.number}</span>
-                      <span class="track-name">{track.title}</span>
-                    </span>
-                    <span class="track-count">{track.lessons.length}</span>
-                  </button>
+              <ol class="track-nav-list">
+                {tracks.map((track) => (
+                  <li class="track-nav-item" data-nav-track={track.id}>
+                    <button
+                      type="button"
+                      class="track-btn"
+                      data-track-filter={track.id}
+                      aria-pressed="false"
+                    >
+                      <span class="track-btn-main">
+                        <span class="track-num">{track.number}</span>
+                        <span class="track-name">{track.title}</span>
+                      </span>
+                      <span class="track-count">{track.lessons.length}</span>
+                    </button>
 
-                  {track.modules.length > 0 && (
-                    <ul class="module-list" aria-label={track.title}>
-                      {track.modules.map((mod) => (
-                        <li>
-                          <button
-                            type="button"
-                            class="module-link"
-                            data-module-jump
-                            data-track={track.id}
-                            data-lesson-id={mod.firstLessonId}
-                          >
-                            <span class="module-dot" aria-hidden="true"></span>
-                            <span class="module-label">{mod.name}</span>
-                            {mod.count > 1 && <span class="module-count">{mod.count}</span>}
-                          </button>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </li>
-              ))}
-            </ol>
+                    {track.modules.length > 0 && (
+                      <ul class="module-list" aria-label={track.title}>
+                        {track.modules.map((mod) => (
+                          <li>
+                            <button
+                              type="button"
+                              class="module-link"
+                              data-module-jump
+                              data-track={track.id}
+                              data-lesson-id={mod.firstLessonId}
+                            >
+                              <span class="module-dot" aria-hidden="true"></span>
+                              <span class="module-label">{mod.name}</span>
+                              {mod.count > 1 && <span class="module-count">{mod.count}</span>}
+                            </button>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </li>
+                ))}
+              </ol>
+            </div>
           </div>
 
           <div class="sidebar-group sidebar-divider">
@@ -474,10 +478,12 @@ const clearSearchLabel = lang === 'zh' ? '清除搜尋' : 'Clear search';
                   {card.media.kind === 'cover' && (
                     <div class="card-media card-media--cover">
                       <img
+                        class="media-thumb"
                         src={card.media.src}
                         alt={card.title}
                         loading="lazy"
                         decoding="async"
+                        onerror="this.hidden=true"
                       />
                       <div class="media-pills">
                         <span class="media-pill media-pill--code">{card.lessonCode}</span>
@@ -489,10 +495,12 @@ const clearSearchLabel = lang === 'zh' ? '清除搜尋' : 'Clear search';
                   {card.media.kind === 'youtube' && (
                     <div class="card-media card-media--youtube">
                       <img
+                        class="media-thumb yt-thumb"
                         src={card.media.src}
                         alt={card.title}
                         loading="lazy"
                         decoding="async"
+                        onerror="this.hidden=true"
                       />
                       {card.embed ? (
                         <button
@@ -518,6 +526,16 @@ const clearSearchLabel = lang === 'zh' ? '清除搜尋' : 'Clear search';
                           </svg>
                         </span>
                       )}
+                      <div class="media-pills">
+                        <span class="media-pill media-pill--code">{card.lessonCode}</span>
+                        <span class="media-pill media-pill--format">{card.formatLabel}</span>
+                      </div>
+                    </div>
+                  )}
+
+                  {card.media.kind === 'diagram' && (
+                    <div class="card-media card-media--diagram">
+                      <CuratedDiagram diagram={card.media.diagram} lang={lang} />
                       <div class="media-pills">
                         <span class="media-pill media-pill--code">{card.lessonCode}</span>
                         <span class="media-pill media-pill--format">{card.formatLabel}</span>
@@ -1100,9 +1118,6 @@ const clearSearchLabel = lang === 'zh' ? '清除搜尋' : 'Clear search';
   .curriculum-sidebar {
     position: sticky;
     top: 20px;
-    max-height: calc(100dvh - 40px);
-    overflow-y: auto;
-    scrollbar-width: thin;
   }
 
   .sidebar-drawer {
@@ -1170,7 +1185,9 @@ const clearSearchLabel = lang === 'zh' ? '清除搜尋' : 'Clear search';
   .sidebar-panel {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 14px;
+    max-height: calc(100dvh - 40px);
+    overflow: hidden;
     padding: 14px;
     border-radius: 18px;
     background: var(--bg);
@@ -1178,9 +1195,47 @@ const clearSearchLabel = lang === 'zh' ? '清除搜尋' : 'Clear search';
   }
 
   .sidebar-group {
+    flex: none;
     display: flex;
     flex-direction: column;
     gap: 8px;
+  }
+
+  .sidebar-group--tracks {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .sidebar-tracks-scroll {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 2px 4px 2px 2px;
+    margin: -2px 0 -2px -2px;
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--muted) 32%, transparent) transparent;
+  }
+
+  .sidebar-tracks-scroll::-webkit-scrollbar {
+    width: 5px;
+  }
+
+  .sidebar-tracks-scroll::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .sidebar-tracks-scroll::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--muted) 28%, transparent);
+  }
+
+  .sidebar-tracks-scroll:hover::-webkit-scrollbar-thumb {
+    background: color-mix(in srgb, var(--muted) 48%, transparent);
   }
 
   .sidebar-divider {
@@ -1742,6 +1797,8 @@ const clearSearchLabel = lang === 'zh' ? '清除搜尋' : 'Clear search';
     overflow: hidden;
     box-shadow: var(--shadow-card);
     scroll-margin-top: 24px;
+    content-visibility: auto;
+    contain-intrinsic-size: auto 380px;
     transition: border-color 180ms var(--ease), box-shadow 180ms var(--ease), transform 180ms var(--ease);
   }
 
@@ -1772,7 +1829,7 @@ const clearSearchLabel = lang === 'zh' ? '清除搜尋' : 'Clear search';
     }
   }
 
-  /* 4-Tier Media Slot */
+  /* 5-Tier Media Slot */
   .card-media {
     position: relative;
     padding: 12px 12px 0;
@@ -1781,20 +1838,40 @@ const clearSearchLabel = lang === 'zh' ? '清除搜尋' : 'Clear search';
   .card-media--cover,
   .card-media--youtube {
     padding: 0;
-    border-bottom: 1px solid var(--line);
-    background: var(--bg);
-  }
-
-  .card-media--cover img,
-  .card-media--youtube img {
     width: 100%;
     aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-bottom: 1px solid var(--line);
+    background-color: #0b1a33;
+    background-image:
+      radial-gradient(circle at 50% 50%, rgba(47, 107, 255, 0.16), transparent 68%),
+      radial-gradient(rgba(159, 176, 204, 0.22) 1px, transparent 1px);
+    background-size: 100% 100%, 16px 16px;
+  }
+
+  :global([data-theme='dark']) .card-media--cover,
+  :global([data-theme='dark']) .card-media--youtube {
+    background-color: #091529;
+    background-image:
+      radial-gradient(circle at 50% 50%, rgba(127, 178, 255, 0.14), transparent 68%),
+      radial-gradient(rgba(159, 176, 204, 0.2) 1px, transparent 1px);
+  }
+
+  .media-thumb {
+    display: block;
+    width: 100%;
+    height: 100%;
     object-fit: cover;
+  }
+
+  .media-thumb[hidden] {
+    display: none;
   }
 
   .media-pills {
     position: absolute;
     inset: 10px 10px auto 10px;
+    z-index: 1;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -1802,7 +1879,8 @@ const clearSearchLabel = lang === 'zh' ? '清除搜尋' : 'Clear search';
     pointer-events: none;
   }
 
-  .card-media--svg .media-pills {
+  .card-media--svg .media-pills,
+  .card-media--diagram .media-pills {
     inset: 20px 20px auto 20px;
   }
 
@@ -1845,6 +1923,7 @@ const clearSearchLabel = lang === 'zh' ? '清除搜尋' : 'Clear search';
     border: 1px solid rgba(255, 255, 255, 0.35);
     background: rgba(11, 26, 51, 0.72);
     color: #ffffff;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.32);
     backdrop-filter: blur(6px);
     transition: transform 160ms var(--ease), background-color 160ms var(--ease);
   }
@@ -1865,7 +1944,7 @@ const clearSearchLabel = lang === 'zh' ? '清除搜尋' : 'Clear search';
     margin-left: 2px;
   }
 
-  /* Tier 4: Text-first study card (no image / no SVG) */
+  /* Tier 5: Text-first study card (no image / no diagram / no SVG) */
   .lesson-card--none {
     border-top: 3px solid var(--accent);
   }
@@ -2281,6 +2360,20 @@ const clearSearchLabel = lang === 'zh' ? '清除搜尋' : 'Clear search';
 
     .sidebar-panel {
       margin-top: 10px;
+      max-height: none;
+      overflow: visible;
+    }
+
+    .sidebar-group--tracks {
+      flex: none;
+      overflow: visible;
+    }
+
+    .sidebar-tracks-scroll {
+      flex: none;
+      overflow: visible;
+      padding: 0;
+      margin: 0;
     }
   }
 

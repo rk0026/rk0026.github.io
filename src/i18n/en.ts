@@ -290,7 +290,7 @@ const en: Dict = {
         web: 'Open source',
       },
       closePreview: 'Close preview',
-      embedNotice: 'If Instagram asks to sign in or restricts audio playback, open the post directly on the source platform.',
+      embedNotice: 'If the embedded player is unavailable or requires sign-in, open the original source directly.',
       emptyFilter: 'No lessons match the current filters.',
       countLabel: (n) => `${n} ${n === 1 ? 'item' : 'items'}`,
       curriculumLabel: 'Curriculum',

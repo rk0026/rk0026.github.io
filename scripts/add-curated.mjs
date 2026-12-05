@@ -16,6 +16,7 @@
  *   --title-zh "<title>"                              Lesson title in ZH (defaults to EN title)
  *   --format <reel|carousel|video|article>            Content format (auto-detected from URL)
  *   --cover "<path-or-url>"                           Optional cover image (/img/curated/... or https://...)
+ *   --diagram <flow|compare|metrics>                  Optional data-driven diagram starter skeleton
  *   --visual <ring|window|queue|cache|tree|pipeline>  Optional legacy inline SVG diagram
  *   --tags "<tag1,tag2>"                              Comma-separated tags
  *   --dry-run                                         Print entry without writing curated.json
@@ -30,6 +31,7 @@ const CURATED_JSON_PATH = fileURLToPath(new URL('../src/content/curated.json', i
 const VALID_TRACKS = ['dsa', 'system-design', 'patterns', 'ai-systems'];
 const VALID_LEVELS = ['fundamentals', 'intermediate', 'advanced'];
 const VALID_FORMATS = ['reel', 'carousel', 'video', 'article'];
+const VALID_DIAGRAMS = ['flow', 'compare', 'metrics'];
 const VALID_VISUALS = ['ring', 'window', 'queue', 'cache', 'tree', 'pipeline'];
 
 const IG_HOST_RE = /(?:^|\.)(?:instagram\.com|instagr\.am)$/i;
@@ -71,6 +73,7 @@ Options:
   --title-zh "<title>"                              Lesson title in ZH
   --format <reel|carousel|video|article>            Content format (auto-detected)
   --cover "<path-or-url>"                           Optional cover image (/img/curated/... or https://...)
+  --diagram <flow|compare|metrics>                  Optional data-driven diagram skeleton (omitted by default)
   --visual <ring|window|queue|cache|tree|pipeline>  Optional SVG diagram (omitted by default)
   --tags "<tag1,tag2>"                              Comma-separated tags
   --dry-run                                         Preview JSON entry without modifying curated.json
@@ -93,6 +96,7 @@ function parseArgs(argv) {
     'title-zh',
     'format',
     'cover',
+    'diagram',
     'visual',
     'tags',
   ]);
@@ -317,6 +321,57 @@ function todayIsoDate() {
   return new Date().toISOString().slice(0, 10);
 }
 
+function buildDiagramStarter(type) {
+  if (type === 'flow') {
+    return {
+      type: 'flow',
+      steps: [
+        { label: 'Input', sub: 'Request' },
+        { label: 'Core Step', sub: 'Highlight', highlight: true },
+        { label: 'Output', sub: 'Result' },
+      ],
+      note: {
+        en: 'TODO: Add a one-line takeaway for this flow.',
+        zh: 'TODO：補上此流程的一句話重點說明。',
+      },
+    };
+  }
+
+  if (type === 'compare') {
+    return {
+      type: 'compare',
+      left: {
+        title: { en: 'Option A', zh: '方案 A' },
+        points: {
+          en: ['TODO: Key strength of Option A', 'TODO: Trade-off to watch'],
+          zh: ['TODO：方案 A 的核心優勢', 'TODO：需要注意的取捨'],
+        },
+      },
+      right: {
+        title: { en: 'Option B', zh: '方案 B' },
+        accent: true,
+        points: {
+          en: ['TODO: Key strength of Option B', 'TODO: When to prefer it'],
+          zh: ['TODO：方案 B 的核心優勢', 'TODO：適合選用的情境'],
+        },
+      },
+    };
+  }
+
+  return {
+    type: 'metrics',
+    items: [
+      { label: { en: 'Time', zh: '時間複雜度' }, value: 'O(n)', accent: true },
+      { label: { en: 'Space', zh: '空間複雜度' }, value: 'O(1)' },
+      { label: { en: 'Pattern', zh: '核心模式' }, value: 'TODO' },
+    ],
+    note: {
+      en: 'TODO: Add a concise cheat-sheet note.',
+      zh: 'TODO：補上一句簡短速記重點。',
+    },
+  };
+}
+
 async function main() {
   let parsed;
   try {
@@ -364,6 +419,11 @@ async function main() {
 
   if (opts.format && !VALID_FORMATS.includes(opts.format)) {
     console.error(`Error: --format must be one of: ${VALID_FORMATS.join(', ')}`);
+    process.exit(1);
+  }
+
+  if (opts.diagram && !VALID_DIAGRAMS.includes(opts.diagram)) {
+    console.error(`Error: --diagram must be one of: ${VALID_DIAGRAMS.join(', ')}`);
     process.exit(1);
   }
 
@@ -440,6 +500,7 @@ async function main() {
     sourceUrl: sourceUrlObj.href,
     allowEmbedPreview: true,
     ...(opts.cover ? { cover: opts.cover.trim() } : {}),
+    ...(opts.diagram ? { diagram: buildDiagramStarter(opts.diagram) } : {}),
     ...(opts.visual ? { visualType: opts.visual } : {}),
     takeaways: {
       en: ['TODO: Summarize the core concept and why it matters in production.'],
@@ -454,9 +515,11 @@ async function main() {
     ? `cover image (${entry.cover})`
     : detectYoutubeId(sourceUrlObj)
       ? 'auto YouTube thumbnail'
-      : entry.visualType
-        ? `optional SVG (${entry.visualType})`
-        : 'clean text-only study card (no SVG needed)';
+      : entry.diagram
+        ? `data-driven diagram (${entry.diagram.type})`
+        : entry.visualType
+          ? `optional SVG (${entry.visualType})`
+          : 'clean text-only study card (no SVG needed)';
 
   if (opts.dryRun) {
     console.log('[dry-run] Would append the following lesson to src/content/curated.json:\n');

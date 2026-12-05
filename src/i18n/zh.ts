@@ -290,7 +290,7 @@ const zh: Dict = {
         web: '開啟來源',
       },
       closePreview: '關閉預覽',
-      embedNotice: '若 Instagram 要求登入或限制音訊播放，請直接前往原始平台觀看。',
+      embedNotice: '若嵌入播放器無法載入或要求登入，請直接開啟原始來源觀看。',
       emptyFilter: '目前篩選條件下沒有符合的學習單元。',
       countLabel: (n) => `${n} 則`,
       curriculumLabel: '課程目錄',

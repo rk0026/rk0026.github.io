@@ -6,7 +6,55 @@ export type CuratedLevel = (typeof CURATED_LEVELS)[number];
 export type CuratedFormat = 'reel' | 'carousel' | 'video' | 'article';
 export type CuratedPlatform = 'instagram' | 'youtube' | 'web';
 export type VisualType = 'ring' | 'window' | 'queue' | 'cache' | 'tree' | 'pipeline';
+export const DIAGRAM_TYPES = ['flow', 'compare', 'metrics'] as const;
 export type EmbedAspect = '9/16' | '4/5' | '16/9';
+
+export interface BilingualText {
+  en: string;
+  zh: string;
+}
+
+export interface FlowDiagramStep {
+  label: string;
+  sub?: string;
+  highlight?: boolean;
+}
+
+export interface FlowDiagram {
+  type: 'flow';
+  steps: FlowDiagramStep[];
+  note?: BilingualText;
+}
+
+export interface CompareDiagramSide {
+  title: BilingualText;
+  points: {
+    en: string[];
+    zh: string[];
+  };
+  accent?: boolean;
+}
+
+export interface CompareDiagram {
+  type: 'compare';
+  left: CompareDiagramSide;
+  right: CompareDiagramSide;
+}
+
+export interface MetricsDiagramItem {
+  label: BilingualText;
+  value: string;
+  accent?: boolean;
+}
+
+export interface MetricsDiagram {
+  type: 'metrics';
+  items: MetricsDiagramItem[];
+  note?: BilingualText;
+}
+
+export type CuratedDiagram = FlowDiagram | CompareDiagram | MetricsDiagram;
+export type DiagramType = CuratedDiagram['type'];
 
 export type EmbedTarget = {
   provider: 'instagram' | 'youtube';
@@ -17,6 +65,7 @@ export type EmbedTarget = {
 export type CardMedia =
   | { kind: 'cover'; src: string }
   | { kind: 'youtube'; src: string }
+  | { kind: 'diagram'; diagram: CuratedDiagram }
   | { kind: 'svg'; visualType: VisualType }
   | { kind: 'none' };
 
@@ -94,16 +143,18 @@ export function getYoutubeThumbnailUrl(sourceUrl: string): string | null {
 }
 
 /**
- * 4-tier automatic card media resolver so adding future lessons never requires
- * hand-drawing SVGs:
+ * 5-tier automatic card media resolver so scaling to 50-200+ lessons never
+ * requires hand-drawing SVGs:
  * 1. Explicit `cover` image path or URL
  * 2. Automatic YouTube thumbnail (when `sourceUrl` is a real video link)
- * 3. Optional inline diagram `visualType`
- * 4. Clean text-first study card (`{ kind: 'none' }`)
+ * 3. Lightweight data-driven `diagram` (`flow` | `compare` | `metrics`)
+ * 4. Optional legacy inline SVG `visualType`
+ * 5. Clean text-first study card (`{ kind: 'none' }`)
  */
 export function resolveCardMedia(input: {
   cover?: string;
   sourceUrl: string;
+  diagram?: CuratedDiagram;
   visualType?: VisualType;
 }): CardMedia {
   const cover = input.cover?.trim();
@@ -114,6 +165,10 @@ export function resolveCardMedia(input: {
   const ytThumb = getYoutubeThumbnailUrl(input.sourceUrl);
   if (ytThumb) {
     return { kind: 'youtube', src: ytThumb };
+  }
+
+  if (input.diagram) {
+    return { kind: 'diagram', diagram: input.diagram };
   }
 
   if (input.visualType) {
