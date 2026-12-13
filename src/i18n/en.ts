@@ -266,7 +266,7 @@ const en: Dict = {
     curated: {
       label: 'Curated',
       title: 'Engineering study curriculum',
-      lead: 'Personal engineering study notes across algorithms, system design, resilience patterns, and AI architectures — summarized in my own words with curated external references.',
+      lead: 'Personal engineering study notes across algorithms, system design, resilience patterns, AI architectures, delivery, operations, and security — summarized in my own words with curated external references.',
       referenceLabel: 'Reference',
       filterLabel: 'Filter curated notes by topic',
       allTopics: 'All',
@@ -275,6 +275,9 @@ const en: Dict = {
         'system-design': 'System Design',
         patterns: 'Architecture & Patterns',
         'ai-systems': 'AI Systems',
+        delivery: 'Delivery & GitOps',
+        operations: 'Operations & Incidents',
+        security: 'Security',
       },
       formats: {
         reel: 'Reel',
@@ -309,6 +312,9 @@ const en: Dict = {
         'system-design': 'Traffic shaping, partitioning, and distributed building blocks that hold up at scale.',
         patterns: 'Practical caching, fault-tolerance, and resilience trade-offs for backend services.',
         'ai-systems': 'Production architectures from predictive pipelines to RAG retrieval and agentic workflows.',
+        delivery: 'Image builds, registries, CI pipelines, and GitOps releases that move a commit into a cluster.',
+        operations: 'Known Kubernetes failure modes, observability, SLO alerting, and public postmortems.',
+        security: 'OWASP risk lists, token pitfalls, and cluster hardening checks.',
       },
       searchPlaceholder: 'Search lessons, modules, or takeaways…',
       resetFilters: 'Reset filters',

@@ -13,7 +13,7 @@ Run from the project root (`C:\Users\abc75\portfolio`):
   npm run curated:add -- <url> --track patterns --diagram flow
 
 Common flags / 常用參數:
-  --track <dsa|system-design|patterns|ai-systems>
+  --track <dsa|system-design|patterns|ai-systems|delivery|operations|security>
   --module "<EN module>" [--module-zh "<ZH module>"]
   --level <fundamentals|intermediate|advanced>
   --creator "@handle"
@@ -47,7 +47,7 @@ Afterwards, just fill in the 2-3 EN/ZH takeaways and run `npm run build`.
 -------------------------------------------------------------------------
 - id: unique slug (e.g. "circuit-breaker-and-retry-backoff") / 唯一識別碼
 - title: { en, zh } bilingual lesson title / 雙語單元標題
-- topic: "dsa" | "system-design" | "patterns" | "ai-systems" (Learning Track 01-04 / 學習路線)
+- topic: "dsa" | "system-design" | "patterns" | "ai-systems" | "delivery" | "operations" | "security" (Learning Track 01-07 / 學習路線)
 - module: { en, zh } sub-chapter / unit group inside the track / 所屬子模組名稱
 - level?: "fundamentals" | "intermediate" | "advanced" (default "intermediate") / 難度分級
 - order?: positive integer lesson sequence inside each track (default 99) / 路線內單元順序

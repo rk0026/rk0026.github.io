@@ -12,11 +12,11 @@
     },
     "level": "fundamentals",
     "order": 1,
-    "format": "reel",
-    "creator": "@algoinsight",
-    "creatorUrl": "https://www.instagram.com/algoinsight/",
-    "platform": "instagram",
-    "sourceUrl": "https://www.instagram.com/algoinsight/",
+    "format": "article",
+    "creator": "USACO Guide",
+    "creatorUrl": "https://usaco.guide/",
+    "platform": "web",
+    "sourceUrl": "https://usaco.guide/silver/two-pointers",
     "allowEmbedPreview": true,
     "visualType": "window",
     "takeaways": {
@@ -48,11 +48,11 @@
     },
     "level": "intermediate",
     "order": 2,
-    "format": "reel",
-    "creator": "@algoinsight",
-    "creatorUrl": "https://www.instagram.com/algoinsight/",
-    "platform": "instagram",
-    "sourceUrl": "https://www.instagram.com/algoinsight/",
+    "format": "article",
+    "creator": "CP-Algorithms",
+    "creatorUrl": "https://cp-algorithms.com/",
+    "platform": "web",
+    "sourceUrl": "https://cp-algorithms.com/graph/dijkstra_sparse.html",
     "allowEmbedPreview": true,
     "visualType": "tree",
     "takeaways": {
@@ -84,11 +84,11 @@
     },
     "level": "intermediate",
     "order": 3,
-    "format": "reel",
-    "creator": "@algoinsight",
-    "creatorUrl": "https://www.instagram.com/algoinsight/",
-    "platform": "instagram",
-    "sourceUrl": "https://www.instagram.com/algoinsight/",
+    "format": "article",
+    "creator": "USACO Guide",
+    "creatorUrl": "https://usaco.guide/",
+    "platform": "web",
+    "sourceUrl": "https://usaco.guide/gold/stacks",
     "allowEmbedPreview": true,
     "diagram": {
       "type": "metrics",
@@ -599,10 +599,10 @@
     "featured": false
   },
   {
-    "id": "cache-aside-and-thundering-herd",
+    "id": "cache-aside-write-through-ttl",
     "title": {
-      "en": "Cache-Aside, Write-Through & Thundering Herd",
-      "zh": "Cache-Aside、Write-Through 與快取雪崩防護"
+      "en": "Cache-Aside, Write-Through & TTL",
+      "zh": "Cache-Aside、Write-Through 與 TTL"
     },
     "topic": "patterns",
     "module": {
@@ -612,22 +612,22 @@
     "level": "intermediate",
     "order": 1,
     "format": "article",
-    "creator": "AlgoInsight",
-    "creatorUrl": "https://algoinsight.io/",
+    "creator": "Amazon ElastiCache Docs",
+    "creatorUrl": "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/",
     "platform": "web",
-    "sourceUrl": "https://algoinsight.io/",
+    "sourceUrl": "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Strategies.html",
     "allowEmbedPreview": true,
     "visualType": "cache",
     "takeaways": {
       "en": [
         "Cache-Aside loads lazily on read misses so the service degrades gracefully if the cache fails, at the cost of a cold-start penalty.",
         "Write-Through keeps cache and database synchronized on writes, trading higher write latency for fresher reads.",
-        "Pair randomized TTL jitter with singleflight locking to prevent hot-key stampedes from overwhelming the database."
+        "Add a TTL to every write so stale or never-read keys expire by themselves, which combines the strengths of both strategies."
       ],
       "zh": [
         "Cache-Aside 在讀漏時才回源載入，快取失效時仍可降級運作，代價是冷啟動延遲與潛在髒讀。",
         "Write-Through 寫入時同步更新快取與資料庫，以較高的寫入延遲換取讀取一致性。",
-        "搭配隨機 TTL 抖動與 singleflight 互斥鎖，能防止熱點鍵同時過期引發資料庫雪崩。"
+        "每次寫入都加上 TTL，過時或沒人讀的鍵會自己過期，兩種策略的優點就能兼顧。"
       ]
     },
     "tags": ["caching", "redis", "resilience"],
@@ -880,42 +880,6 @@
     "featured": false
   },
   {
-    "id": "predictive-generative-agentic-ai-systems",
-    "title": {
-      "en": "Predictive vs. Generative vs. Agentic AI Systems",
-      "zh": "預測式、生成式與代理式 AI 系統架構"
-    },
-    "topic": "ai-systems",
-    "module": {
-      "en": "AI System Archetypes",
-      "zh": "AI 系統架構光譜"
-    },
-    "level": "fundamentals",
-    "order": 1,
-    "format": "video",
-    "creator": "@AlgoInsight_io",
-    "creatorUrl": "https://www.youtube.com/@AlgoInsight_io",
-    "platform": "youtube",
-    "sourceUrl": "https://www.youtube.com/@AlgoInsight_io",
-    "allowEmbedPreview": true,
-    "visualType": "pipeline",
-    "takeaways": {
-      "en": [
-        "Predictive systems optimize low-latency scoring and ranking pipelines with deterministic feature stores and offline metrics.",
-        "Generative systems revolve around context assembly (RAG), streaming token latency, caching, and cost-per-request budgets.",
-        "Agentic systems add tool-use loops, state persistence, strict permission guardrails, and continuous online evaluations."
-      ],
-      "zh": [
-        "預測式系統著重低延遲評分與排序管線，核心在特徵庫穩定性與離線評估指標。",
-        "生成式系統的關鍵在於上下文組裝（RAG）、串流首字延遲、語意快取與單次呼叫成本控管。",
-        "代理式系統則多了工具呼叫迴圈、狀態保存、權限護欄與持續性的線上評估機制。"
-      ]
-    },
-    "tags": ["ai-architecture", "llm", "agents"],
-    "savedAt": "2026-03-11",
-    "featured": false
-  },
-  {
     "id": "rag-chunking-and-hybrid-retrieval",
     "title": {
       "en": "RAG Chunking, Hybrid Retrieval & Reranking",
@@ -927,12 +891,12 @@
       "zh": "檢索管線與上下文工程"
     },
     "level": "intermediate",
-    "order": 2,
-    "format": "carousel",
-    "creator": "@algoinsight",
-    "creatorUrl": "https://www.instagram.com/algoinsight/",
-    "platform": "instagram",
-    "sourceUrl": "https://www.instagram.com/algoinsight/",
+    "order": 1,
+    "format": "article",
+    "creator": "Anthropic",
+    "creatorUrl": "https://www.anthropic.com/research",
+    "platform": "web",
+    "sourceUrl": "https://www.anthropic.com/research/contextual-retrieval",
     "allowEmbedPreview": true,
     "diagram": {
       "type": "compare",
@@ -1165,6 +1129,876 @@
     },
     "tags": ["ai-platform", "guardrails", "observability"],
     "savedAt": "2026-04-17",
+    "featured": false
+  },
+  {
+    "id": "postgres-explain-query-plans",
+    "title": { "en": "Reading PostgreSQL Query Plans with EXPLAIN", "zh": "用 EXPLAIN 讀懂 PostgreSQL 查詢計畫" },
+    "topic": "system-design",
+    "module": { "en": "Data & Messaging", "zh": "資料與訊息" },
+    "level": "intermediate",
+    "order": 8,
+    "format": "article",
+    "creator": "PostgreSQL Documentation",
+    "creatorUrl": "https://www.postgresql.org/docs/current/",
+    "platform": "web",
+    "sourceUrl": "https://www.postgresql.org/docs/current/using-explain.html",
+    "allowEmbedPreview": true,
+    "takeaways": {
+      "en": [
+        "EXPLAIN prints the planner's estimated cost and row counts; EXPLAIN ANALYZE actually runs the query and adds real timings, so wrap writes in a transaction and roll back.",
+        "A large gap between estimated and actual rows means the planner is working from bad statistics; run ANALYZE before rewriting the query.",
+        "A Seq Scan with a selective filter on a large table usually points to a missing index, while a filter that matches most rows is rightly served by a sequential scan."
+      ],
+      "zh": [
+        "EXPLAIN 顯示規劃器估計的成本與列數；EXPLAIN ANALYZE 會真的執行查詢並附上實際耗時，寫入語句要包在交易裡再 ROLLBACK。",
+        "估計列數與實際列數差距很大，代表統計資訊失準，先跑 ANALYZE 再考慮改寫查詢。",
+        "大表上帶有高選擇性條件卻出現 Seq Scan，多半是缺索引；條件命中大部分資料列時，循序掃描反而是正確的計畫。"
+      ]
+    },
+    "tags": ["postgresql", "query-plan", "indexing"],
+    "savedAt": "2026-12-13",
+    "featured": false
+  },
+  {
+    "id": "keyset-pagination-no-offset",
+    "title": { "en": "Keyset Pagination Instead of OFFSET", "zh": "用 Keyset 分頁取代 OFFSET" },
+    "topic": "system-design",
+    "module": { "en": "Data & Messaging", "zh": "資料與訊息" },
+    "level": "intermediate",
+    "order": 9,
+    "format": "article",
+    "creator": "Use The Index, Luke (Markus Winand)",
+    "creatorUrl": "https://use-the-index-luke.com/",
+    "platform": "web",
+    "sourceUrl": "https://use-the-index-luke.com/no-offset",
+    "allowEmbedPreview": true,
+    "diagram": {
+      "type": "compare",
+      "left": {
+        "title": { "en": "OFFSET", "zh": "OFFSET 分頁" },
+        "points": {
+          "en": ["Reads and discards every skipped row", "Rows shift when data is inserted"],
+          "zh": ["被跳過的資料列全部讀出再丟棄", "有新資料寫入時頁面內容會位移"]
+        }
+      },
+      "right": {
+        "title": { "en": "Keyset", "zh": "Keyset 分頁" },
+        "accent": true,
+        "points": {
+          "en": ["Seeks straight to the last-seen key", "Cannot jump to an arbitrary page"],
+          "zh": ["直接定位到上一頁最後一筆的鍵值", "無法直接跳到任意頁碼"]
+        }
+      }
+    },
+    "takeaways": {
+      "en": [
+        "OFFSET makes the database fetch and throw away all skipped rows, so every deeper page is slower than the one before.",
+        "Keyset pagination filters on the sort values of the last row already shown, which an index on those columns answers at the same speed at any depth.",
+        "The sort order must be deterministic, so add a unique column as a tiebreaker; the trade-off is that users can only move to the next page, not to page N."
+      ],
+      "zh": [
+        "OFFSET 會讓資料庫把被跳過的資料列全部取出再丟掉，頁數越深越慢。",
+        "Keyset 分頁以上一頁最後一筆的排序值作為篩選條件，只要排序欄位有索引，翻到多深速度都一樣。",
+        "排序必須有確定性，要加一個唯一欄位當作決勝條件；代價是只能翻下一頁，不能直接跳到第 N 頁。"
+      ]
+    },
+    "tags": ["postgresql", "pagination", "indexing"],
+    "savedAt": "2026-12-13",
+    "featured": false
+  },
+  {
+    "id": "rabbitmq-acks-and-publisher-confirms",
+    "title": { "en": "RabbitMQ Acknowledgements & Publisher Confirms", "zh": "RabbitMQ 消費確認與發佈確認" },
+    "topic": "system-design",
+    "module": { "en": "Data & Messaging", "zh": "資料與訊息" },
+    "level": "intermediate",
+    "order": 10,
+    "format": "article",
+    "creator": "RabbitMQ Documentation",
+    "creatorUrl": "https://www.rabbitmq.com/docs",
+    "platform": "web",
+    "sourceUrl": "https://www.rabbitmq.com/docs/reliability",
+    "allowEmbedPreview": true,
+    "takeaways": {
+      "en": [
+        "Acknowledge manually after the work is done; with automatic acknowledgement a message is gone the moment it is delivered, even if the consumer then crashes.",
+        "Publisher confirms tell the sender that the broker has taken responsibility for a message; without them a dropped connection loses messages silently.",
+        "Unacknowledged messages are redelivered after a failure, so delivery is at-least-once and consumers have to be idempotent."
+      ],
+      "zh": [
+        "處理完成後再手動 ack；自動 ack 模式下訊息一送達就算完成，消費者隨後當掉訊息就遺失了。",
+        "Publisher confirm 讓發送端知道 broker 已經接手訊息；沒有開啟時，連線中斷造成的訊息遺失不會有任何錯誤。",
+        "未確認的訊息在故障後會重新投遞，所以語意是至少一次，消費者必須具備冪等性。"
+      ]
+    },
+    "tags": ["rabbitmq", "messaging", "at-least-once"],
+    "savedAt": "2026-12-13",
+    "featured": false
+  },
+  {
+    "id": "docker-multi-stage-builds",
+    "title": { "en": "Docker Multi-Stage Builds", "zh": "Docker 多階段建置" },
+    "topic": "delivery",
+    "module": { "en": "Images & Registries", "zh": "映像與映像倉庫" },
+    "level": "fundamentals",
+    "order": 1,
+    "format": "article",
+    "creator": "Docker Docs",
+    "creatorUrl": "https://docs.docker.com/build/",
+    "platform": "web",
+    "sourceUrl": "https://docs.docker.com/build/building/multi-stage/",
+    "allowEmbedPreview": true,
+    "diagram": {
+      "type": "flow",
+      "steps": [
+        { "label": "Build stage", "sub": "SDK + deps" },
+        { "label": "COPY --from", "highlight": true },
+        { "label": "Final stage", "sub": "Runtime only" }
+      ],
+      "note": {
+        "en": "Only the last stage ends up in the image you ship.",
+        "zh": "只有最後一個階段會進到實際交付的映像裡。"
+      }
+    },
+    "takeaways": {
+      "en": [
+        "Use several FROM instructions in one Dockerfile: compile in a stage that has the full toolchain, then copy only the build output into a slim final stage.",
+        "Compilers, caches, and source code stay behind in earlier stages, which shrinks the image and leaves fewer packages to patch.",
+        "Name stages with AS and build one of them with --target, so the same Dockerfile serves debugging, testing, and production."
+      ],
+      "zh": [
+        "在同一份 Dockerfile 用多個 FROM：在有完整工具鏈的階段編譯，再只把建置產物複製到精簡的最終階段。",
+        "編譯器、快取與原始碼都留在前面的階段，映像變小，需要修補的套件也變少。",
+        "用 AS 幫階段命名，搭配 --target 只建置指定階段，同一份 Dockerfile 就能用在除錯、測試與正式環境。"
+      ]
+    },
+    "tags": ["docker", "image-size", "dockerfile"],
+    "savedAt": "2026-12-13",
+    "featured": false
+  },
+  {
+    "id": "kubernetes-imagepullbackoff",
+    "title": { "en": "Why Pods Get Stuck in ImagePullBackOff", "zh": "Pod 卡在 ImagePullBackOff 的原因" },
+    "topic": "delivery",
+    "module": { "en": "Images & Registries", "zh": "映像與映像倉庫" },
+    "level": "intermediate",
+    "order": 2,
+    "format": "article",
+    "creator": "Kubernetes Documentation",
+    "creatorUrl": "https://kubernetes.io/docs/home/",
+    "platform": "web",
+    "sourceUrl": "https://kubernetes.io/docs/concepts/containers/images/",
+    "allowEmbedPreview": true,
+    "takeaways": {
+      "en": [
+        "ImagePullBackOff means the kubelet could not pull the image and is retrying with a growing delay, capped at five minutes; the real reason is in the Pod events.",
+        "The usual causes are a wrong image name or tag, a private registry without imagePullSecrets, or a registry the node cannot reach; the pull secret must live in the Pod's namespace.",
+        "An image tagged :latest or left untagged defaults to imagePullPolicy Always, so pin a version tag or digest to know exactly what is running and to roll back cleanly."
+      ],
+      "zh": [
+        "ImagePullBackOff 代表 kubelet 拉不到映像，正在以逐漸拉長的間隔重試，上限五分鐘；真正的原因要看 Pod 的 events。",
+        "常見成因是映像名稱或標籤打錯、私有倉庫沒有設定 imagePullSecrets，或節點連不到倉庫；pull secret 必須和 Pod 在同一個 namespace。",
+        "標籤是 :latest 或沒寫標籤時，imagePullPolicy 預設為 Always；固定版本標籤或 digest 才能確定跑的是哪一版，也才好回滾。"
+      ]
+    },
+    "tags": ["kubernetes", "registry", "harbor"],
+    "savedAt": "2026-12-13",
+    "featured": false
+  },
+  {
+    "id": "gitlab-ci-cache-vs-artifacts",
+    "title": { "en": "GitLab CI: Cache vs. Artifacts", "zh": "GitLab CI：cache 與 artifacts 的差別" },
+    "topic": "delivery",
+    "module": { "en": "CI Pipelines", "zh": "CI 管線" },
+    "level": "intermediate",
+    "order": 3,
+    "format": "article",
+    "creator": "GitLab Docs",
+    "creatorUrl": "https://docs.gitlab.com/ci/",
+    "platform": "web",
+    "sourceUrl": "https://docs.gitlab.com/ci/caching/",
+    "allowEmbedPreview": true,
+    "diagram": {
+      "type": "compare",
+      "left": {
+        "title": { "en": "Cache", "zh": "Cache" },
+        "points": {
+          "en": ["Downloaded dependencies", "Reused across pipelines", "May be missing"],
+          "zh": ["下載回來的相依套件", "跨 pipeline 重複使用", "可能不存在"]
+        }
+      },
+      "right": {
+        "title": { "en": "Artifacts", "zh": "Artifacts" },
+        "accent": true,
+        "points": {
+          "en": ["Build output", "Passed between stages", "Stored with an expiry"],
+          "zh": ["建置產出", "在 stage 之間傳遞", "由 GitLab 保存並設定到期"]
+        }
+      }
+    },
+    "takeaways": {
+      "en": [
+        "Cache holds dependencies fetched from the internet so later pipelines skip the download; a job must still pass when the cache is empty.",
+        "Artifacts carry the results of one job to later stages of the same pipeline, and GitLab stores them until they expire.",
+        "Key the cache on the lockfile so it is rebuilt exactly when the dependencies change."
+      ],
+      "zh": [
+        "Cache 存放從網路下載的相依套件，讓之後的 pipeline 不必重抓；cache 是空的時候，job 仍然要能跑過。",
+        "Artifacts 把一個 job 的產出交給同一條 pipeline 後面的 stage，由 GitLab 保存到過期為止。",
+        "用 lockfile 當作 cache 的 key，相依套件一變動就重建 cache。"
+      ]
+    },
+    "tags": ["gitlab-ci", "cache", "artifacts"],
+    "savedAt": "2026-12-13",
+    "featured": false
+  },
+  {
+    "id": "opengitops-principles",
+    "title": { "en": "The Four GitOps Principles", "zh": "GitOps 的四個原則" },
+    "topic": "delivery",
+    "module": { "en": "GitOps & Releases", "zh": "GitOps 與發佈" },
+    "level": "fundamentals",
+    "order": 4,
+    "format": "article",
+    "creator": "OpenGitOps (CNCF)",
+    "creatorUrl": "https://opengitops.dev/",
+    "platform": "web",
+    "sourceUrl": "https://opengitops.dev/",
+    "allowEmbedPreview": true,
+    "diagram": {
+      "type": "flow",
+      "steps": [
+        { "label": "Git", "sub": "Desired state" },
+        { "label": "Agent", "sub": "Pulls", "highlight": true },
+        { "label": "Cluster", "sub": "Actual state" },
+        { "label": "Reconcile", "sub": "Continuously" }
+      ],
+      "note": {
+        "en": "The agent pulls; nothing outside the cluster pushes.",
+        "zh": "由叢集內的 agent 主動拉取，不是由外部推送。"
+      }
+    },
+    "takeaways": {
+      "en": [
+        "The desired state of the system is written declaratively and kept in storage that is versioned and immutable, with complete history.",
+        "Software agents pull that desired state automatically, then keep comparing it with the actual state and correcting any drift.",
+        "Because every change is a commit, the history doubles as an audit log and a rollback is a revert."
+      ],
+      "zh": [
+        "系統的期望狀態以宣告式描述，存放在有版本、不可變且保留完整歷史的儲存中。",
+        "由軟體 agent 自動拉取期望狀態，並持續比對實際狀態、修正偏移。",
+        "每次變更都是一筆 commit，歷史紀錄就是稽核軌跡，回滾就是 revert。"
+      ]
+    },
+    "tags": ["gitops", "argocd", "declarative"],
+    "savedAt": "2026-12-13",
+    "featured": false
+  },
+  {
+    "id": "argocd-diffing-outofsync",
+    "title": { "en": "Argo CD: Apps That Never Leave OutOfSync", "zh": "Argo CD：一直停在 OutOfSync 的應用" },
+    "topic": "delivery",
+    "module": { "en": "GitOps & Releases", "zh": "GitOps 與發佈" },
+    "level": "advanced",
+    "order": 5,
+    "format": "article",
+    "creator": "Argo CD Documentation",
+    "creatorUrl": "https://argo-cd.readthedocs.io/en/stable/",
+    "platform": "web",
+    "sourceUrl": "https://argo-cd.readthedocs.io/en/stable/user-guide/diffing/",
+    "allowEmbedPreview": true,
+    "takeaways": {
+      "en": [
+        "An application stays OutOfSync when something changes the object after it is applied: a controller, a mutating webhook, or a Helm template that generates random values on every render.",
+        "ignoreDifferences excludes specific fields from the comparison by JSON pointer, jq path expression, or the field manager that owns them.",
+        "The same rules can be set for all applications in argocd-cm, for example to ignore fields managed by kube-controller-manager."
+      ],
+      "zh": [
+        "物件套用之後又被別的東西改動，應用就會一直 OutOfSync：可能是控制器、mutating webhook，或每次渲染都產生隨機值的 Helm 樣板。",
+        "ignoreDifferences 可以用 JSON pointer、jq 路徑表達式，或擁有該欄位的 field manager，把特定欄位排除在比對之外。",
+        "同樣的規則可以寫在 argocd-cm 套用到所有應用，例如忽略由 kube-controller-manager 管理的欄位。"
+      ]
+    },
+    "tags": ["argocd", "gitops", "drift"],
+    "savedAt": "2026-12-13",
+    "featured": false
+  },
+  {
+    "id": "helm-upgrade-rollback-on-failure",
+    "title": { "en": "Helm Upgrades That Roll Back on Failure", "zh": "失敗時自動回滾的 Helm 升級" },
+    "topic": "delivery",
+    "module": { "en": "GitOps & Releases", "zh": "GitOps 與發佈" },
+    "level": "intermediate",
+    "order": 6,
+    "format": "article",
+    "creator": "Helm Docs",
+    "creatorUrl": "https://helm.sh/docs/",
+    "platform": "web",
+    "sourceUrl": "https://helm.sh/docs/helm/helm_upgrade/",
+    "allowEmbedPreview": true,
+    "takeaways": {
+      "en": [
+        "--wait holds the command until the resources are ready, bounded by --timeout, which defaults to five minutes.",
+        "--rollback-on-failure returns the release to the last successful revision when the upgrade fails, and turns on waiting by itself.",
+        "--install makes one command cover both the first install and later upgrades, and --cleanup-on-fail removes resources created by a failed upgrade."
+      ],
+      "zh": [
+        "--wait 會等到資源就緒才結束，等待上限由 --timeout 決定，預設五分鐘。",
+        "--rollback-on-failure 在升級失敗時把 release 退回上一個成功的版本，並且會自動啟用等待。",
+        "--install 讓同一道指令同時處理首次安裝與後續升級；--cleanup-on-fail 會刪掉失敗升級所建立的資源。"
+      ]
+    },
+    "tags": ["helm", "rollback", "releases"],
+    "savedAt": "2026-12-13",
+    "featured": false
+  },
+  {
+    "id": "kubernetes-troubleshooting-deployments",
+    "title": { "en": "A Visual Guide to Troubleshooting Kubernetes Deployments", "zh": "Kubernetes Deployment 除錯流程圖" },
+    "topic": "operations",
+    "module": { "en": "Workload Health", "zh": "工作負載健康" },
+    "level": "fundamentals",
+    "order": 1,
+    "format": "article",
+    "creator": "LearnKube",
+    "creatorUrl": "https://learnkube.com/",
+    "platform": "web",
+    "sourceUrl": "https://learnkube.com/troubleshooting-deployments",
+    "allowEmbedPreview": true,
+    "diagram": {
+      "type": "flow",
+      "steps": [
+        { "label": "Pods", "sub": "Running & Ready", "highlight": true },
+        { "label": "Service", "sub": "Selector & ports" },
+        { "label": "Ingress", "sub": "Backend & port" }
+      ],
+      "note": {
+        "en": "Fix the layers from the bottom up.",
+        "zh": "由下往上逐層排查。"
+      }
+    },
+    "takeaways": {
+      "en": [
+        "Work from the bottom up: get the Pods Running and Ready first, then check that the Service reaches them, then that the Ingress reaches the Service.",
+        "Most connection failures are mismatches: the Service selector against the Pod labels, targetPort against containerPort, and the Ingress backend port against the Service port.",
+        "For a crashing container, kubectl describe shows the events and kubectl logs --previous shows the output of the run that died."
+      ],
+      "zh": [
+        "由下往上排查：先讓 Pod 進入 Running 且 Ready，再確認 Service 連得到 Pod，最後確認 Ingress 連得到 Service。",
+        "連線失敗大多是對不上：Service 的 selector 和 Pod 的 labels、targetPort 和 containerPort、Ingress 後端的 port 和 Service 的 port。",
+        "容器一直當掉時，kubectl describe 看 events，kubectl logs --previous 看上一次當掉前的輸出。"
+      ]
+    },
+    "tags": ["kubernetes", "debugging", "kubectl"],
+    "savedAt": "2026-12-13",
+    "featured": false
+  },
+  {
+    "id": "kubernetes-requests-limits-oomkilled",
+    "title": { "en": "Requests, Limits & OOMKilled", "zh": "requests、limits 與 OOMKilled" },
+    "topic": "operations",
+    "module": { "en": "Workload Health", "zh": "工作負載健康" },
+    "level": "intermediate",
+    "order": 2,
+    "format": "article",
+    "creator": "Kubernetes Documentation",
+    "creatorUrl": "https://kubernetes.io/docs/home/",
+    "platform": "web",
+    "sourceUrl": "https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/",
+    "allowEmbedPreview": true,
+    "takeaways": {
+      "en": [
+        "The scheduler places a Pod according to its requests; limits are enforced on the node while the container runs.",
+        "A container that hits its CPU limit is throttled, but one that exceeds its memory limit is killed by the kernel and shows up as OOMKilled.",
+        "Setting a limit without a request makes Kubernetes use the limit as the request, which can reserve far more of a node than intended."
+      ],
+      "zh": [
+        "排程器依照 requests 決定 Pod 放在哪個節點；limits 則是容器執行時在節點上強制執行。",
+        "容器碰到 CPU limit 只會被節流，超過記憶體 limit 則會被核心砍掉，狀態顯示為 OOMKilled。",
+        "只設 limit 沒設 request 時，Kubernetes 會把 limit 當成 request，節點被保留的資源可能遠超過預期。"
+      ]
+    },
+    "tags": ["kubernetes", "resources", "oom"],
+    "savedAt": "2026-12-13",
+    "featured": false
+  },
+  {
+    "id": "kubernetes-liveness-readiness-startup-probes",
+    "title": { "en": "Liveness, Readiness & Startup Probes", "zh": "Liveness、Readiness 與 Startup 探針" },
+    "topic": "operations",
+    "module": { "en": "Workload Health", "zh": "工作負載健康" },
+    "level": "intermediate",
+    "order": 3,
+    "format": "article",
+    "creator": "Kubernetes Documentation",
+    "creatorUrl": "https://kubernetes.io/docs/home/",
+    "platform": "web",
+    "sourceUrl": "https://kubernetes.io/docs/concepts/workloads/pods/probes/",
+    "allowEmbedPreview": true,
+    "diagram": {
+      "type": "compare",
+      "left": {
+        "title": { "en": "Readiness fails", "zh": "Readiness 失敗" },
+        "points": {
+          "en": ["Pod leaves the Service endpoints", "Container keeps running"],
+          "zh": ["Pod 從 Service 端點移除", "容器繼續執行"]
+        }
+      },
+      "right": {
+        "title": { "en": "Liveness fails", "zh": "Liveness 失敗" },
+        "accent": true,
+        "points": {
+          "en": ["Container is restarted", "In-flight work is lost"],
+          "zh": ["容器被重新啟動", "處理中的工作會中斷"]
+        }
+      }
+    },
+    "takeaways": {
+      "en": [
+        "A failing readiness probe takes the Pod out of Service traffic without touching the container; a failing liveness probe restarts the container.",
+        "Reserve liveness for states the process cannot recover from, such as a deadlock; a liveness check that is too strict turns a slowdown into a restart loop.",
+        "A startup probe holds back the other two until it succeeds, which protects slow-starting applications from being killed during boot."
+      ],
+      "zh": [
+        "Readiness 探針失敗只會把 Pod 從 Service 流量中移除，容器不受影響；Liveness 探針失敗則會重啟容器。",
+        "Liveness 只用來偵測程序自己無法復原的狀態，例如死鎖；條件設得太嚴，一次變慢就會變成不斷重啟。",
+        "Startup 探針成功之前，另外兩種探針不會啟動，啟動慢的應用不會在開機途中被砍掉。"
+      ]
+    },
+    "tags": ["kubernetes", "probes", "health-checks"],
+    "savedAt": "2026-12-13",
+    "featured": false
+  },
+  {
+    "id": "kubernetes-graceful-shutdown",
+    "title": { "en": "Graceful Shutdown & Dropped Requests During Rollouts", "zh": "優雅關閉與滾動更新時掉請求" },
+    "topic": "operations",
+    "module": { "en": "Workload Health", "zh": "工作負載健康" },
+    "level": "advanced",
+    "order": 4,
+    "format": "article",
+    "creator": "LearnKube",
+    "creatorUrl": "https://learnkube.com/",
+    "platform": "web",
+    "sourceUrl": "https://learnkube.com/graceful-shutdown",
+    "allowEmbedPreview": true,
+    "diagram": {
+      "type": "flow",
+      "steps": [
+        { "label": "Pod deleted" },
+        { "label": "preStop", "sub": "Wait", "highlight": true },
+        { "label": "SIGTERM", "sub": "Drain" },
+        { "label": "SIGKILL", "sub": "After 30s" }
+      ],
+      "note": {
+        "en": "Endpoint removal runs in parallel and may finish later.",
+        "zh": "端點移除同時進行，而且可能比較晚完成。"
+      }
+    },
+    "takeaways": {
+      "en": [
+        "When a Pod is deleted, removing it from the endpoints and signalling the container happen at the same time, so traffic can still arrive after the process has started to exit.",
+        "Keep serving for a short while before shutting down, either in the SIGTERM handler or with a preStop hook that sleeps, then finish in-flight requests and exit.",
+        "The preStop delay counts against terminationGracePeriodSeconds, 30 seconds by default, after which the container is killed."
+      ],
+      "zh": [
+        "Pod 被刪除時，從端點移除和通知容器是同時發生的，所以程序開始結束之後仍可能有流量進來。",
+        "關閉前先繼續服務一小段時間，可以寫在 SIGTERM 處理函式裡，或用 preStop hook 睡幾秒，再把處理中的請求做完後結束。",
+        "preStop 的等待時間算在 terminationGracePeriodSeconds 之內，預設 30 秒，時間到容器就會被強制終止。"
+      ]
+    },
+    "tags": ["kubernetes", "rolling-update", "zero-downtime"],
+    "savedAt": "2026-12-13",
+    "featured": false
+  },
+  {
+    "id": "prometheus-labels-and-cardinality",
+    "title": { "en": "Prometheus Metric Names, Labels & Cardinality", "zh": "Prometheus 指標命名、標籤與基數" },
+    "topic": "operations",
+    "module": { "en": "Observability", "zh": "可觀測性" },
+    "level": "intermediate",
+    "order": 5,
+    "format": "article",
+    "creator": "Prometheus Docs",
+    "creatorUrl": "https://prometheus.io/docs/",
+    "platform": "web",
+    "sourceUrl": "https://prometheus.io/docs/practices/naming/",
+    "allowEmbedPreview": true,
+    "takeaways": {
+      "en": [
+        "Every distinct combination of label values is its own time series with a memory, CPU, and storage cost, so never put unbounded values such as user IDs or email addresses in labels.",
+        "A metric name carries one unit in base form, such as seconds or bytes, and counters end in _total.",
+        "Use labels for dimensions of the same measurement, chosen so that a sum or average across them still means something."
+      ],
+      "zh": [
+        "每一種標籤值的組合都是一條獨立的時間序列，都要付出記憶體、CPU 與儲存成本，所以使用者 ID、email 這類沒有上限的值不能放進標籤。",
+        "指標名稱只帶一種單位並使用基本單位，例如 seconds、bytes；計數器以 _total 結尾。",
+        "標籤用來區分同一個量測的不同維度，而且跨維度加總或取平均之後仍然要有意義。"
+      ]
+    },
+    "tags": ["prometheus", "metrics", "cardinality"],
+    "savedAt": "2026-12-13",
+    "featured": false
+  },
+  {
+    "id": "slo-burn-rate-alerting",
+    "title": { "en": "Alerting on SLO Burn Rate", "zh": "以錯誤預算燃燒率設定告警" },
+    "topic": "operations",
+    "module": { "en": "Observability", "zh": "可觀測性" },
+    "level": "advanced",
+    "order": 6,
+    "format": "article",
+    "creator": "Google SRE Workbook",
+    "creatorUrl": "https://sre.google/workbook/table-of-contents/",
+    "platform": "web",
+    "sourceUrl": "https://sre.google/workbook/alerting-on-slos/",
+    "allowEmbedPreview": true,
+    "diagram": {
+      "type": "metrics",
+      "items": [
+        { "label": { "en": "1 hour · page", "zh": "1 小時・呼叫" }, "value": "14.4×", "accent": true },
+        { "label": { "en": "6 hours · page", "zh": "6 小時・呼叫" }, "value": "6×" },
+        { "label": { "en": "3 days · ticket", "zh": "3 天・開單" }, "value": "1×" }
+      ],
+      "note": {
+        "en": "These burn rates spend 2%, 5%, and 10% of a 30-day budget.",
+        "zh": "對應消耗 30 天錯誤預算的 2%、5% 與 10%。"
+      }
+    },
+    "takeaways": {
+      "en": [
+        "Burn rate is how fast the error budget is being spent relative to the SLO; a rate of 1 uses up exactly the whole budget by the end of the window.",
+        "Combine several burn rates and windows: page on fast burns over one and six hours, and open a ticket for a slow burn over three days.",
+        "Pair each long window with a short one so the alert stops firing soon after the problem is fixed."
+      ],
+      "zh": [
+        "燃燒率是錯誤預算相對於 SLO 的消耗速度；燃燒率為 1 代表到視窗結束時剛好把預算用完。",
+        "組合多個燃燒率與時間視窗：一小時與六小時的快速燃燒直接呼叫值班，三天的慢速燃燒開工單處理。",
+        "每個長視窗再搭配一個短視窗，問題修好之後告警才會很快停止。"
+      ]
+    },
+    "tags": ["slo", "alerting", "error-budget"],
+    "savedAt": "2026-12-13",
+    "featured": false
+  },
+  {
+    "id": "opensearch-red-cluster-status",
+    "title": { "en": "OpenSearch Red Cluster Status", "zh": "OpenSearch 叢集狀態變紅" },
+    "topic": "operations",
+    "module": { "en": "Observability", "zh": "可觀測性" },
+    "level": "intermediate",
+    "order": 7,
+    "format": "article",
+    "creator": "Amazon OpenSearch Service Docs",
+    "creatorUrl": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/",
+    "platform": "web",
+    "sourceUrl": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/handling-errors.html",
+    "allowEmbedPreview": true,
+    "takeaways": {
+      "en": [
+        "Red means at least one primary shard and its replicas are not allocated to any node, so part of the data cannot be read or written.",
+        "Ask the cluster why with the allocation explain API, and list the indexes to see which ones are red.",
+        "Fix the red status before resizing or reconfiguring the cluster; deleting the red indexes and restoring them from a snapshot is the fastest way out."
+      ],
+      "zh": [
+        "紅色代表至少有一個主分片和它的副本都沒有被分配到任何節點，部分資料無法讀寫。",
+        "用 allocation explain API 問叢集原因，並列出索引找出哪些是紅色。",
+        "先解決紅色狀態，再調整叢集規格或設定；刪除紅色索引後從快照還原是最快的解法。"
+      ]
+    },
+    "tags": ["opensearch", "shards", "cluster-health"],
+    "savedAt": "2026-12-13",
+    "featured": false
+  },
+  {
+    "id": "blameless-postmortem-culture",
+    "title": { "en": "Blameless Postmortem Culture", "zh": "不究責的事後檢討文化" },
+    "topic": "operations",
+    "module": { "en": "Incidents & Postmortems", "zh": "事故與事後檢討" },
+    "level": "fundamentals",
+    "order": 8,
+    "format": "article",
+    "creator": "Google SRE Book",
+    "creatorUrl": "https://sre.google/sre-book/table-of-contents/",
+    "platform": "web",
+    "sourceUrl": "https://sre.google/sre-book/postmortem-culture/",
+    "allowEmbedPreview": true,
+    "takeaways": {
+      "en": [
+        "A blameless postmortem looks for the causes in systems and processes instead of naming a person, because people who fear punishment stop reporting problems.",
+        "Decide in advance what triggers a postmortem, such as user-visible downtime, data loss, or a manual intervention by the on-call engineer.",
+        "A postmortem only counts once it has been reviewed, shared, and its action items are tracked to completion."
+      ],
+      "zh": [
+        "不究責的事後檢討從系統與流程找原因，而不是指名某個人，因為怕被處罰的人不會再回報問題。",
+        "事先定好哪些情況要寫事後檢討，例如使用者看得到的停機、資料遺失，或值班工程師手動介入。",
+        "事後檢討要經過審閱、公開分享，並把改善項目追蹤到完成，才算數。"
+      ]
+    },
+    "tags": ["postmortem", "sre", "incident-response"],
+    "savedAt": "2026-12-13",
+    "featured": false
+  },
+  {
+    "id": "public-postmortem-collection",
+    "title": { "en": "A Collection of Public Postmortems", "zh": "公開事故檢討報告彙整" },
+    "topic": "operations",
+    "module": { "en": "Incidents & Postmortems", "zh": "事故與事後檢討" },
+    "level": "fundamentals",
+    "order": 9,
+    "format": "article",
+    "creator": "Dan Luu",
+    "creatorUrl": "https://danluu.com/",
+    "platform": "web",
+    "sourceUrl": "https://github.com/danluu/post-mortems",
+    "allowEmbedPreview": true,
+    "takeaways": {
+      "en": [
+        "A long list of published incident reports from many companies, each with a short summary and a link to the original.",
+        "Incidents are grouped by cause: configuration errors, hardware and power failures, conflicts, time, and databases.",
+        "It also links to other postmortem lists and to analyses that look for patterns across incidents."
+      ],
+      "zh": [
+        "收錄許多公司公開發表的事故報告，每一則都有簡短摘要與原文連結。",
+        "事故依成因分類：設定錯誤、硬體與電力故障、衝突、時間問題，以及資料庫。",
+        "另外附上其他事故清單，以及跨事故歸納共通模式的分析文章。"
+      ]
+    },
+    "tags": ["postmortem", "case-studies", "incident-response"],
+    "savedAt": "2026-12-13",
+    "featured": false
+  },
+  {
+    "id": "kubernetes-failure-stories",
+    "title": { "en": "Kubernetes Failure Stories", "zh": "Kubernetes 失敗案例集" },
+    "topic": "operations",
+    "module": { "en": "Incidents & Postmortems", "zh": "事故與事後檢討" },
+    "level": "fundamentals",
+    "order": 10,
+    "format": "article",
+    "creator": "k8s.af (Henning Jacobs)",
+    "creatorUrl": "https://k8s.af/",
+    "platform": "web",
+    "sourceUrl": "https://k8s.af/",
+    "allowEmbedPreview": true,
+    "takeaways": {
+      "en": [
+        "A compiled list of public Kubernetes failure stories, newest first, drawn from blog posts and conference talks.",
+        "Each entry names the components involved and the impact, so you can search for the part of the stack you run.",
+        "The same components keep coming back across companies, including CNI plugins, upgrades, CPU limits, OOM kills, and admission webhooks."
+      ],
+      "zh": [
+        "彙整公開的 Kubernetes 失敗案例，由新到舊排列，來源是部落格文章與研討會演講。",
+        "每一則都標出牽涉的元件與影響範圍，可以直接搜尋自己在用的那一塊。",
+        "同樣的元件在不同公司反覆出現，包含 CNI 外掛、版本升級、CPU limits、OOM 與 admission webhook。"
+      ]
+    },
+    "tags": ["kubernetes", "case-studies", "postmortem"],
+    "savedAt": "2026-12-13",
+    "featured": false
+  },
+  {
+    "id": "gitlab-2017-database-outage",
+    "title": { "en": "GitLab's 2017 Database Outage", "zh": "GitLab 2017 年資料庫事故" },
+    "topic": "operations",
+    "module": { "en": "Incidents & Postmortems", "zh": "事故與事後檢討" },
+    "level": "intermediate",
+    "order": 11,
+    "format": "article",
+    "creator": "GitLab",
+    "creatorUrl": "https://about.gitlab.com/blog/",
+    "platform": "web",
+    "sourceUrl": "https://about.gitlab.com/blog/postmortem-of-database-outage-of-january-31/",
+    "allowEmbedPreview": true,
+    "takeaways": {
+      "en": [
+        "During a replication fix, an engineer deleted the data directory on the primary database instead of the secondary, removing about 300 GB before stopping the command.",
+        "The daily pg_dump backups had been failing because of a PostgreSQL version mismatch, and the failure emails were rejected, so nobody knew.",
+        "Recovery came from an LVM snapshot taken by hand a few hours earlier for staging; a backup is only real once a restore from it has been tested."
+      ],
+      "zh": [
+        "工程師在修復資料庫複寫時，把主資料庫的資料目錄當成備援節點刪除，指令被中止前已經刪掉約 300 GB。",
+        "每日的 pg_dump 備份因為 PostgreSQL 版本不一致一直失敗，失敗通知信又被拒收，所以沒有人知道。",
+        "最後是靠幾小時前為了測試環境手動建立的 LVM 快照救回來；備份要實際演練過還原才算數。"
+      ]
+    },
+    "tags": ["postmortem", "backups", "postgresql"],
+    "savedAt": "2026-12-13",
+    "featured": false
+  },
+  {
+    "id": "cloudflare-2019-regex-outage",
+    "title": { "en": "Cloudflare's 2019 Regex Outage", "zh": "Cloudflare 2019 年正規表示式事故" },
+    "topic": "operations",
+    "module": { "en": "Incidents & Postmortems", "zh": "事故與事後檢討" },
+    "level": "advanced",
+    "order": 12,
+    "format": "article",
+    "creator": "Cloudflare Blog (John Graham-Cumming)",
+    "creatorUrl": "https://blog.cloudflare.com/",
+    "platform": "web",
+    "sourceUrl": "https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/",
+    "allowEmbedPreview": true,
+    "takeaways": {
+      "en": [
+        "One new WAF rule contained a regular expression that backtracked heavily and used up the CPU serving HTTP traffic, taking the service down for 27 minutes.",
+        "A safeguard against runaway regex CPU use had been removed by mistake in a refactor weeks earlier, and the regex engine gave no bound on running time.",
+        "The follow-up work was to move to a regex engine with run-time guarantees and to restore the CPU protection."
+      ],
+      "zh": [
+        "一條新的 WAF 規則裡有一個會大量回溯的正規表示式，把處理 HTTP 流量的 CPU 吃光，服務中斷 27 分鐘。",
+        "原本用來防止正規表示式耗盡 CPU 的保護機制，幾週前在一次重構中被誤刪，而使用的正規表示式引擎也不保證執行時間上限。",
+        "後續改善是換用能保證執行時間的正規表示式引擎，並把 CPU 保護機制加回來。"
+      ]
+    },
+    "tags": ["postmortem", "regex", "waf"],
+    "savedAt": "2026-12-13",
+    "featured": false
+  },
+  {
+    "id": "owasp-top-10-2025",
+    "title": { "en": "OWASP Top 10:2025", "zh": "OWASP Top 10：2025 年版" },
+    "topic": "security",
+    "module": { "en": "Application Security", "zh": "應用程式安全" },
+    "level": "fundamentals",
+    "order": 1,
+    "format": "article",
+    "creator": "OWASP",
+    "creatorUrl": "https://owasp.org/",
+    "platform": "web",
+    "sourceUrl": "https://top10.owasp.org/2025/",
+    "allowEmbedPreview": true,
+    "takeaways": {
+      "en": [
+        "Broken Access Control is the first item on the list, ahead of Security Misconfiguration.",
+        "Software Supply Chain Failures has its own category, covering risks in dependencies, build systems, and distribution.",
+        "Mishandling of Exceptional Conditions is on the list, so error handling and failing safely are treated as security work."
+      ],
+      "zh": [
+        "權限控制失效排在清單第一位，接著是安全設定錯誤。",
+        "軟體供應鏈失效自成一類，涵蓋相依套件、建置系統與發佈流程的風險。",
+        "例外狀況處理不當也在清單上，錯誤處理和安全地失敗因此屬於資安工作的一部分。"
+      ]
+    },
+    "tags": ["owasp", "appsec", "access-control"],
+    "savedAt": "2026-12-13",
+    "featured": false
+  },
+  {
+    "id": "owasp-api-security-top-10",
+    "title": { "en": "OWASP API Security Top 10 (2023)", "zh": "OWASP API 安全 Top 10（2023）" },
+    "topic": "security",
+    "module": { "en": "Application Security", "zh": "應用程式安全" },
+    "level": "intermediate",
+    "order": 2,
+    "format": "article",
+    "creator": "OWASP API Security Project",
+    "creatorUrl": "https://owasp.org/www-project-api-security/",
+    "platform": "web",
+    "sourceUrl": "https://api-security.owasp.org/editions/2023/en/0x11-t10/",
+    "allowEmbedPreview": true,
+    "takeaways": {
+      "en": [
+        "The top risk is Broken Object Level Authorization: an endpoint takes an object ID and never checks that the caller is allowed to access that object.",
+        "Authorization fails at three levels that need separate checks: the object, the properties of the object, and the function being called.",
+        "Unrestricted Resource Consumption covers missing limits on request rate, payload size, and paid third-party calls made on the caller's behalf."
+      ],
+      "zh": [
+        "排名第一的風險是物件層級授權失效：端點收到物件 ID，卻沒有檢查呼叫者有沒有權限存取那個物件。",
+        "授權會在三個層級出錯，要分開檢查：物件、物件的屬性，以及被呼叫的功能。",
+        "資源消耗沒有限制，指的是沒有限制請求頻率、內容大小，以及代替呼叫者發出的付費第三方請求。"
+      ]
+    },
+    "tags": ["owasp", "api-security", "authorization"],
+    "savedAt": "2026-12-13",
+    "featured": false
+  },
+  {
+    "id": "jwt-common-pitfalls",
+    "title": { "en": "Common JWT Pitfalls", "zh": "JWT 常見錯誤" },
+    "topic": "security",
+    "module": { "en": "Application Security", "zh": "應用程式安全" },
+    "level": "intermediate",
+    "order": 3,
+    "format": "article",
+    "creator": "OWASP Cheat Sheet Series",
+    "creatorUrl": "https://cheatsheetseries.owasp.org/",
+    "platform": "web",
+    "sourceUrl": "https://cheatsheetseries.owasp.org/cheatsheets/JSON_Web_Token_for_Java_Cheat_Sheet.html",
+    "allowEmbedPreview": true,
+    "takeaways": {
+      "en": [
+        "State the expected algorithm when verifying a token, so a token whose header says \"none\" is rejected.",
+        "A JWT cannot be revoked by itself; keep a denylist of logged-out tokens until they expire.",
+        "The payload is only encoded and anyone holding the token can read it, so keep sensitive data out or encrypt the token."
+      ],
+      "zh": [
+        "驗證時要明確指定預期的演算法，header 寫著 \"none\" 的權杖才會被拒絕。",
+        "JWT 本身無法撤銷；使用者登出後，要把權杖放進拒絕清單直到過期。",
+        "payload 只是編碼，拿到權杖的人都讀得到，敏感資料不要放進去，否則就要加密權杖。"
+      ]
+    },
+    "tags": ["jwt", "authentication", "owasp"],
+    "savedAt": "2026-12-13",
+    "featured": false
+  },
+  {
+    "id": "kube-bench-cis-benchmark",
+    "title": { "en": "Checking a Cluster Against the CIS Benchmark with kube-bench", "zh": "用 kube-bench 檢查叢集是否符合 CIS Benchmark" },
+    "topic": "security",
+    "module": { "en": "Cluster Hardening", "zh": "叢集強化" },
+    "level": "intermediate",
+    "order": 4,
+    "format": "article",
+    "creator": "Aqua Security",
+    "creatorUrl": "https://github.com/aquasecurity",
+    "platform": "web",
+    "sourceUrl": "https://github.com/aquasecurity/kube-bench",
+    "allowEmbedPreview": true,
+    "takeaways": {
+      "en": [
+        "kube-bench runs the checks from the CIS Kubernetes Benchmark against a cluster and reports each one as pass, fail, or warn.",
+        "The checks are defined in YAML files, so they can follow new benchmark versions without a new release of the tool.",
+        "On managed services you cannot inspect the control plane nodes, so use the benchmark written for that platform and check the worker nodes."
+      ],
+      "zh": [
+        "kube-bench 對叢集執行 CIS Kubernetes Benchmark 的檢查項目，逐項回報通過、失敗或警告。",
+        "檢查項目定義在 YAML 檔，benchmark 改版時不必等工具發新版就能跟上。",
+        "託管服務無法檢查控制平面節點，要改用該平台專屬的 benchmark，並檢查工作節點。"
+      ]
+    },
+    "tags": ["kubernetes", "cis-benchmark", "hardening"],
+    "savedAt": "2026-12-13",
+    "featured": false
+  },
+  {
+    "id": "kubernetes-security-checklist",
+    "title": { "en": "Kubernetes Security Checklist", "zh": "Kubernetes 安全檢查清單" },
+    "topic": "security",
+    "module": { "en": "Cluster Hardening", "zh": "叢集強化" },
+    "level": "intermediate",
+    "order": 5,
+    "format": "article",
+    "creator": "Kubernetes Documentation",
+    "creatorUrl": "https://kubernetes.io/docs/home/",
+    "platform": "web",
+    "sourceUrl": "https://kubernetes.io/docs/concepts/security/security-checklist/",
+    "allowEmbedPreview": true,
+    "takeaways": {
+      "en": [
+        "Grant RBAC permissions by least privilege, and stop using the system:masters group once the cluster is bootstrapped.",
+        "Apply network policies with a default deny for ingress and egress, and enforce a Pod Security Standard in every namespace.",
+        "Encrypt Secrets at rest, never store them in ConfigMaps, and turn off service account token mounting for Pods that do not call the API."
+      ],
+      "zh": [
+        "RBAC 權限依最小權限原則授予；叢集建置完成後就不要再使用 system:masters 群組。",
+        "套用預設拒絕進出流量的 network policy，並在每個 namespace 強制執行 Pod Security Standard。",
+        "Secret 要做靜態加密、不要存在 ConfigMap，不需要呼叫 API 的 Pod 就關掉 service account token 的自動掛載。"
+      ]
+    },
+    "tags": ["kubernetes", "rbac", "network-policy"],
+    "savedAt": "2026-12-13",
     "featured": false
   }
 ]

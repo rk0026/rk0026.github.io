@@ -266,7 +266,7 @@ const zh: Dict = {
     curated: {
       label: '精選收藏',
       title: '工程觀念學習路線',
-      lead: '依主題脈絡整理的個人工程學習筆記，涵蓋演算法、系統設計、容錯模式與 AI 架構，聚焦可複習的核心重點並附上外部參考來源。',
+      lead: '依主題脈絡整理的個人工程學習筆記，涵蓋演算法、系統設計、容錯模式、AI 架構，以及交付、維運與資安，聚焦可複習的核心重點並附上外部參考來源。',
       referenceLabel: '參考來源',
       filterLabel: '依主題篩選精選收藏',
       allTopics: '全部',
@@ -275,6 +275,9 @@ const zh: Dict = {
         'system-design': '系統設計',
         patterns: '架構與設計模式',
         'ai-systems': 'AI 系統',
+        delivery: '交付與 GitOps',
+        operations: '維運與事故',
+        security: '資安',
       },
       formats: {
         reel: 'Reel 短片',
@@ -309,6 +312,9 @@ const zh: Dict = {
         'system-design': '限流、資料分片與分散式路由等高併發系統的核心元件。',
         patterns: '快取一致性、斷路器與退避重試等後端服務韌性設計模式。',
         'ai-systems': '從預測管線、RAG 混合檢索到代理式工作流的生產級 AI 架構。',
+        delivery: '映像建置、映像倉庫、CI 管線與 GitOps 發佈，把一次提交送進叢集。',
+        operations: '已知的 Kubernetes 失效模式、可觀測性、SLO 告警與公開的事故檢討。',
+        security: 'OWASP 風險清單、權杖常見錯誤與叢集強化檢查。',
       },
       searchPlaceholder: '搜尋單元、模組或核心重點…',
       resetFilters: '重設篩選',

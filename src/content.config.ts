@@ -1,5 +1,6 @@
 import { defineCollection, z } from 'astro:content';
 import { file, glob } from 'astro/loaders';
+import { CURATED_TOPICS } from './lib/curated';
 
 const notes = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/notes' }),
@@ -74,7 +75,7 @@ const curated = defineCollection({
   schema: z.object({
     id: z.string(),
     title: z.object({ en: z.string(), zh: z.string() }),
-    topic: z.enum(['dsa', 'system-design', 'patterns', 'ai-systems']),
+    topic: z.enum(CURATED_TOPICS),
     module: z.object({ en: z.string(), zh: z.string() }),
     level: z.enum(['fundamentals', 'intermediate', 'advanced']).default('intermediate'),
     order: z.number().int().min(1).default(99),

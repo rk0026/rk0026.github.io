@@ -6,7 +6,7 @@
  *   npm run curated:add -- <url> [options]
  *
  * Options:
- *   --track <dsa|system-design|patterns|ai-systems>   Learning track (default: system-design)
+ *   --track <dsa|system-design|patterns|ai-systems|delivery|operations|security>   Learning track (default: system-design)
  *   --module "<name>"                                 Module/chapter name in EN
  *   --module-zh "<name>"                              Module/chapter name in ZH (defaults to --module)
  *   --level <fundamentals|intermediate|advanced>      Difficulty level (default: intermediate)
@@ -28,7 +28,7 @@ import { fileURLToPath } from 'node:url';
 
 const CURATED_JSON_PATH = fileURLToPath(new URL('../src/content/curated.json', import.meta.url));
 
-const VALID_TRACKS = ['dsa', 'system-design', 'patterns', 'ai-systems'];
+const VALID_TRACKS = ['dsa', 'system-design', 'patterns', 'ai-systems', 'delivery', 'operations', 'security'];
 const VALID_LEVELS = ['fundamentals', 'intermediate', 'advanced'];
 const VALID_FORMATS = ['reel', 'carousel', 'video', 'article'];
 const VALID_DIAGRAMS = ['flow', 'compare', 'metrics'];
@@ -56,6 +56,9 @@ const DEFAULT_MODULES = {
   'system-design': { en: 'Distributed Architecture', zh: '分散式架構' },
   patterns: { en: 'Engineering Patterns', zh: '工程設計模式' },
   'ai-systems': { en: 'AI Engineering', zh: 'AI 系統工程' },
+  delivery: { en: 'Delivery Pipeline', zh: '交付管線' },
+  operations: { en: 'Running in Production', zh: '生產環境維運' },
+  security: { en: 'Security Baseline', zh: '資安基準' },
 };
 
 function printUsage() {
@@ -63,7 +66,7 @@ function printUsage() {
   npm run curated:add -- <url> [options]
 
 Options:
-  --track <dsa|system-design|patterns|ai-systems>   Learning track (default: system-design)
+  --track <dsa|system-design|patterns|ai-systems|delivery|operations|security>   Learning track (default: system-design)
   --module "<name>"                                 Module/chapter name in EN
   --module-zh "<name>"                              Module/chapter name in ZH
   --level <fundamentals|intermediate|advanced>      Difficulty level (default: intermediate)

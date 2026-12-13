@@ -1,4 +1,4 @@
-export const CURATED_TOPICS = ['dsa', 'system-design', 'patterns', 'ai-systems'] as const;
+export const CURATED_TOPICS = ['dsa', 'system-design', 'patterns', 'ai-systems', 'delivery', 'operations', 'security'] as const;
 export const CURATED_LEVELS = ['fundamentals', 'intermediate', 'advanced'] as const;
 
 export type CuratedTopic = (typeof CURATED_TOPICS)[number];
@@ -70,7 +70,7 @@ export type CardMedia =
   | { kind: 'none' };
 
 export type CuratedTrackMeta = {
-  number: '01' | '02' | '03' | '04';
+  number: '01' | '02' | '03' | '04' | '05' | '06' | '07';
   notesCategory?: 'dsa' | 'troubleshooting' | 'patterns';
 };
 
@@ -79,6 +79,9 @@ export const CURATED_TRACK_META: Record<CuratedTopic, CuratedTrackMeta> = {
   'system-design': { number: '02' },
   patterns: { number: '03', notesCategory: 'patterns' },
   'ai-systems': { number: '04' },
+  delivery: { number: '05' },
+  operations: { number: '06', notesCategory: 'troubleshooting' },
+  security: { number: '07' },
 };
 
 const PLACEHOLDER_RE = /placeholder|example|dummy|sample|todo|your[_-]?id/i;
